@@ -288,6 +288,11 @@ export function BuyAccepted({ order }: { order: Order }) {
           orderId: order.id.toString(),
           currency: order.currency,
           attempt: decryptAttempt + 1,
+          // RELAY_IDENTITY_* = this device's key is missing/corrupt;
+          // ENCRYPTION_FAILED = key doesn't match the one the order was
+          // placed with (other device, or logged out since placing).
+          errorCode: decrypted.error.code,
+          errorMessage: decrypted.error.message,
         });
       } else {
         setDecryptedPaymentAddress(decrypted.value);
