@@ -246,9 +246,10 @@ export function useThirdweb() {
     }
     try {
       await wallet.disconnect();
-      // Clear relay identity on disconnect to reduce data leak surface
+      // Keep the relay identity: it's the key merchants encrypt BUY payment
+      // details to. Deleting it made every open order on this device
+      // undecryptable after logging back in ("couldn't load payment details").
       try {
-        localStorage.removeItem(STORAGE_KEYS.RELAY_IDENTITY);
         localStorage.removeItem(STORAGE_KEYS.SETTINGS);
         fraudEngine.cleanupSeonStorage();
         clearLimitReturn();
