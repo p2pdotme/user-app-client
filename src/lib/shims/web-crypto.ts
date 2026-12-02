@@ -1,6 +1,6 @@
 /**
  * Minimal stand-in for Node's `crypto` module, used ONLY for imports coming
- * from `@p2pdotme/sdk` (see the `sdk-web-crypto` plugin in vite.config.mts).
+ * from `@p2p-foundation/sdk` (see the `sdk-web-crypto` plugin in vite.config.mts).
  *
  * The SDK bundles the Node build of `@noble/hashes`, which does
  * `import * as nc from "crypto"` and then uses `nc.webcrypto.getRandomValues`.

@@ -1,3 +1,4 @@
+import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
 import {
   type AppealDisputeParams,
   type DisputeEscalationParams,
@@ -23,7 +24,6 @@ import {
   type RaiseDisputeParams,
   type TipMerchantParams,
 } from "@p2pdotme";
-import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import { ResultAsync } from "neverthrow";
 import { type Address, sendAndConfirmTransaction } from "thirdweb";
 import type { TransactionReceipt } from "thirdweb/transaction";

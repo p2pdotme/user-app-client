@@ -1,4 +1,4 @@
-import { useProfile } from "@p2pdotme/sdk/react";
+import { useProfile } from "@p2p-foundation/sdk/react";
 import { useQuery } from "@tanstack/react-query";
 import type { Address } from "thirdweb";
 import { useSettings } from "@/contexts";

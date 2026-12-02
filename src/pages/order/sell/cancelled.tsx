@@ -1,5 +1,5 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { useOrders } from "@p2pdotme/sdk/react";
+import { useOrders } from "@p2p-foundation/sdk/react";
 import { useQuery } from "@tanstack/react-query";
 import { MessageCircle, X } from "lucide-react";
 import moment from "moment";

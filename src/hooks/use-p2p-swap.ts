@@ -1,4 +1,4 @@
-import { useStake } from "@p2pdotme/sdk/react";
+import { useStake } from "@p2p-foundation/sdk/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { Address } from "thirdweb";

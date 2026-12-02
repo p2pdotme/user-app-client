@@ -8,7 +8,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import packageJson from "./package.json";
 
 /**
- * Point `crypto` imports inside @p2pdotme/sdk at a tiny Web Crypto shim. See
+ * Point `crypto` imports inside @p2p-foundation/sdk at a tiny Web Crypto shim. See
  * src/lib/shims/web-crypto.ts for why. Only the SDK's files are touched.
  */
 function sdkWebCrypto(): Plugin {
@@ -20,7 +20,7 @@ function sdkWebCrypto(): Plugin {
     name: "sdk-web-crypto",
     enforce: "pre",
     transform(code, id) {
-      if (!id.includes("/@p2pdotme/sdk/dist/") || !importPattern.test(code)) {
+      if (!id.includes("/@p2p-foundation/sdk/dist/") || !importPattern.test(code)) {
         importPattern.lastIndex = 0;
         return null;
       }
@@ -122,13 +122,20 @@ export default ({ mode }: { mode: string }) => {
         react: path.resolve(__dirname, 'node_modules/react'),
         'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
         "@p2pdotme/order-routing": path.resolve(__dirname, "node_modules/@p2pdotme/order-routing"),
-        "@p2pdotme/sdk/country": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/country.mjs"),
-        "@p2pdotme/sdk/orders": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/orders.mjs"),
-        "@p2pdotme/sdk/fraud-engine": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/fraud-engine.mjs"),
-        "@p2pdotme/sdk/react": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/react.mjs"),
-        "@p2pdotme/sdk/qr-parsers": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/qr-parsers.mjs"),
-        "@p2pdotme/sdk/zkkyc": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/zkkyc.mjs"),
-        "@p2pdotme/sdk": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/index.mjs"),
+        "@p2p-foundation/sdk/country": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/country.mjs"),
+        "@p2p-foundation/sdk/orders": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/orders.mjs"),
+        "@p2p-foundation/sdk/fraud-engine": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/fraud-engine.mjs"),
+        "@p2p-foundation/sdk/react": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/react.mjs"),
+        "@p2p-foundation/sdk/qr-parsers": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/qr-parsers.mjs"),
+        "@p2p-foundation/sdk/zkkyc": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/zkkyc.mjs"),
+        "@p2p-foundation/sdk": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/index.mjs"),
+        // @p2pdotme/widgets still imports the SDK under its old name. Point it at
+        // @p2p-foundation/sdk (same API) so one SDK copy ships and the imports
+        // don't fall into the "@p2pdotme" catch-all below.
+        "@p2pdotme/sdk/country": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/country.mjs"),
+        "@p2pdotme/sdk/orders": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/orders.mjs"),
+        "@p2pdotme/sdk/fraud-engine": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/fraud-engine.mjs"),
+        "@p2pdotme/sdk": path.resolve(__dirname, "node_modules/@p2p-foundation/sdk/dist/index.mjs"),
         // Must sit above the "@p2pdotme" -> ./src/core/p2pdotme catch-all below,
         // which would otherwise resolve this to src/core/p2pdotme/widgets/support.
         "@p2pdotme/widgets/support": path.resolve(__dirname, "node_modules/@p2pdotme/widgets/dist/support.js"),

@@ -4,7 +4,7 @@ import {
   getCountryOption,
   resolveIndonesianStoredPaymentIdDisplay,
   unpackPackedPaymentId,
-} from "@p2pdotme/sdk/country";
+} from "@p2p-foundation/sdk/country";
 import { getDisplayQrPayload } from "@/lib/compound-payment-id";
 import { type CurrencyType, PAYMENT_ID_FIELDS } from "@/lib/constants";
 

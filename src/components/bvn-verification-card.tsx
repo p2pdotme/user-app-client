@@ -1,4 +1,4 @@
-import type { BvnMethod, BvnOtpMethod } from "@p2pdotme/sdk/zkkyc";
+import type { BvnMethod, BvnOtpMethod } from "@p2p-foundation/sdk/zkkyc";
 import {
   Check,
   ChevronRight,

@@ -1,4 +1,4 @@
-import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
 import {
   CURRENCY,
   type PaymentIdFieldConfig,
@@ -7,7 +7,7 @@ import {
   uploadsPaymentQR,
   usesCatalogPaymentForm,
   usesPackedPaymentId,
-} from "@p2pdotme/sdk/country";
+} from "@p2p-foundation/sdk/country";
 import type { Language } from "@/core/client/settings";
 import { getBaseDomain } from "./utils";
 

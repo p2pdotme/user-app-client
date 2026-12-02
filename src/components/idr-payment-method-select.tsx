@@ -1,7 +1,7 @@
 import {
   IDR_PAYMENT_PROVIDERS,
   type IndonesianPaymentProviderOption,
-} from "@p2pdotme/sdk/country";
+} from "@p2p-foundation/sdk/country";
 import { Landmark, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {

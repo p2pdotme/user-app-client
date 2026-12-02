@@ -1,4 +1,4 @@
-import { resolveIndonesianStoredPaymentIdDisplay } from "@p2pdotme/sdk/country";
+import { resolveIndonesianStoredPaymentIdDisplay } from "@p2p-foundation/sdk/country";
 import { QRCodeSVG } from "qrcode.react";
 import { useTranslation } from "react-i18next";
 import {

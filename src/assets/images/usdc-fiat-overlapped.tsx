@@ -1,4 +1,4 @@
-import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
 
 export function USDCFiatOverlapped(
   fiatCurrency: CurrencyType,

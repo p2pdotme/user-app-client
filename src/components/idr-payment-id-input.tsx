@@ -4,7 +4,7 @@ import {
   IDR_PLACEHOLDER,
   parseIndonesianPaymentId,
   serializeCompoundPaymentId,
-} from "@p2pdotme/sdk/country";
+} from "@p2p-foundation/sdk/country";
 import { Clipboard, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

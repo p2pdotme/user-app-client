@@ -1,5 +1,5 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { CURRENCY } from "@p2pdotme/sdk/country";
+import { CURRENCY } from "@p2p-foundation/sdk/country";
 import { useQuery } from "@tanstack/react-query";
 import { Info, Loader2 } from "lucide-react";
 import { motion } from "motion/react";

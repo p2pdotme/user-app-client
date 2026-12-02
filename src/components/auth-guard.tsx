@@ -1,4 +1,4 @@
-import { useFraudEngine } from "@p2pdotme/sdk/react";
+import { useFraudEngine } from "@p2p-foundation/sdk/react";
 import { Loader2 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

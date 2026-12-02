@@ -1,4 +1,4 @@
-import { useOrders } from "@p2pdotme/sdk/react";
+import { useOrders } from "@p2p-foundation/sdk/react";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

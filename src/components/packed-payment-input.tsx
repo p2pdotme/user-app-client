@@ -7,7 +7,7 @@ import {
   packStoredPaymentId,
   uploadsPaymentQR,
   validateCatalogPaymentDraft,
-} from "@p2pdotme/sdk/country";
+} from "@p2p-foundation/sdk/country";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PaymentQrUpload } from "@/components/payment-qr-upload";

@@ -1,4 +1,4 @@
-import { usePrices } from "@p2pdotme/sdk/react";
+import { usePrices } from "@p2p-foundation/sdk/react";
 import { useQuery } from "@tanstack/react-query";
 import { formatUnits } from "viem";
 import { useSettings } from "@/contexts";

@@ -2,7 +2,7 @@
  * When to keep polling the SAME Reclaim session after `session.start()`
  * fails, instead of failing the verification.
  *
- * Why this exists: @p2pdotme/sdk polls Reclaim's status API with a plain
+ * Why this exists: @p2p-foundation/sdk polls Reclaim's status API with a plain
  * `fetch` loop that gives up on the first problem. Reclaim's own SDK
  * (`ReclaimProofRequest.startSession`) is deliberately more tolerant:
  *  - it retries network errors, 408/429/5xx (fetch-retry, honours

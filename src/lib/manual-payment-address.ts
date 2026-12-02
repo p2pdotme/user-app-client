@@ -5,7 +5,7 @@ import {
   serializeCompoundPaymentId,
   validateIndonesianPaymentId,
   validateStoredPaymentId,
-} from "@p2pdotme/sdk/country";
+} from "@p2p-foundation/sdk/country";
 
 interface ManualPaymentAddressParams {
   currency: { currency: CurrencyCode; paymentAddressName: string };
