@@ -35,7 +35,8 @@ export type RecoveryNetworkKey =
   | "zksync"
   | "robinhood"
   | "xlayer"
-  | "arc";
+  | "arc"
+  | "ink";
 
 export type RecoveryTokenConfig = {
   address: Address;
@@ -107,6 +108,15 @@ const NETWORK_SPECS: Record<RecoveryNetworkKey, NetworkSpec> = {
     hasBundler: true,
     usdcAddress: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
     usdcDecimals: 18,
+    extraTokens: [
+      {
+        // BEP-20 USDT
+        address: "0x55d398326f99059fF775485246999027B3197955",
+        symbol: "USDT",
+        name: "Tether USD",
+        decimals: 18,
+      },
+    ],
   },
   opbnb: {
     label: "opBNB",
@@ -285,6 +295,26 @@ const NETWORK_SPECS: Record<RecoveryNetworkKey, NetworkSpec> = {
     hasBundler: true,
     // ERC-20 interface to the native USDC balance (6 decimals)
     usdcAddress: "0x3600000000000000000000000000000000000000",
+  },
+  ink: {
+    label: "Ink",
+    id: 57073,
+    name: "Ink",
+    native: ETHER,
+    rpc: "https://rpc-gel.inkonchain.com",
+    explorer: { name: "Ink Explorer", url: "https://explorer.inkonchain.com" },
+    hasBundler: true,
+    // Native (Circle-issued) USDC
+    usdcAddress: "0x2D270e6886d130D724215A266106e6832161EAEd",
+    extraTokens: [
+      {
+        // Stargate-bridged USDC; reports its symbol as USDC.e on-chain
+        address: "0xF1815bd50389c46847f0Bda824eC8da914045D14",
+        symbol: "USDC.e",
+        name: "Bridged USDC (Stargate)",
+        decimals: 6,
+      },
+    ],
   },
 };
 
