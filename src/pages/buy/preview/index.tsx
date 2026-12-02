@@ -1,4 +1,4 @@
-import { useFraudEngine } from "@p2p-foundation/sdk/react";
+import { useFraudEngine } from "@p2pdotme/sdk/react";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,

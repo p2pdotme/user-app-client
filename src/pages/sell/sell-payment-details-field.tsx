@@ -1,4 +1,4 @@
-import { CURRENCY } from "@p2p-foundation/sdk/country";
+import { CURRENCY } from "@p2pdotme/sdk/country";
 import { BookUser, Clipboard, ClockFading, Wallet, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,7 +1,4 @@
-import {
-  type CurrencyCode,
-  getCountryOption,
-} from "@p2p-foundation/sdk/country";
+import { type CurrencyCode, getCountryOption } from "@p2pdotme/sdk/country";
 
 export type PaymentQrError = "READ_ERROR" | "INVALID_QR";
 

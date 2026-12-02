@@ -1,4 +1,4 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import type { TFunction } from "i18next";
 import moment from "moment";
 import type { Order } from "@/core/adapters/thirdweb/validation";

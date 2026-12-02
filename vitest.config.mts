@@ -9,61 +9,43 @@ export default defineConfig({
       // Same ordering rule as vite.config.mts: real package subpaths must be
       // listed before the "@p2pdotme" catch-all or they resolve into src.
       // A string alias also matches every subpath under it, so each
-      // "@p2p-foundation/sdk/<entry>" the app imports needs its own line above the
-      // bare "@p2p-foundation/sdk" line, or it rewrites to index.mjs/<entry>.
-      // @p2pdotme/widgets still imports the SDK under its old name; see
-      // vite.config.mts.
-      "@p2pdotme/sdk/country": path.resolve(
-        __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/country.mjs",
-      ),
-      "@p2pdotme/sdk/fraud-engine": path.resolve(
-        __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/fraud-engine.mjs",
-      ),
-      "@p2pdotme/sdk/orders": path.resolve(
-        __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/orders.mjs",
-      ),
-      "@p2pdotme/sdk": path.resolve(
-        __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/index.mjs",
-      ),
+      // "@p2pdotme/sdk/<entry>" the app imports needs its own line above the
+      // bare "@p2pdotme/sdk" line, or it rewrites to index.mjs/<entry>.
       "@p2pdotme/widgets/support": path.resolve(
         __dirname,
         "node_modules/@p2pdotme/widgets/dist/support.js",
       ),
-      "@p2p-foundation/sdk/country": path.resolve(
+      "@p2pdotme/sdk/country": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/country.mjs",
+        "node_modules/@p2pdotme/sdk/dist/country.mjs",
       ),
-      "@p2p-foundation/sdk/fraud-engine": path.resolve(
+      "@p2pdotme/sdk/fraud-engine": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/fraud-engine.mjs",
+        "node_modules/@p2pdotme/sdk/dist/fraud-engine.mjs",
       ),
-      "@p2p-foundation/sdk/orders": path.resolve(
+      "@p2pdotme/sdk/orders": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/orders.mjs",
+        "node_modules/@p2pdotme/sdk/dist/orders.mjs",
       ),
-      "@p2p-foundation/sdk/qr-parsers": path.resolve(
+      "@p2pdotme/sdk/qr-parsers": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/qr-parsers.mjs",
+        "node_modules/@p2pdotme/sdk/dist/qr-parsers.mjs",
       ),
-      "@p2p-foundation/sdk/react": path.resolve(
+      "@p2pdotme/sdk/react": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/react.mjs",
+        "node_modules/@p2pdotme/sdk/dist/react.mjs",
       ),
-      "@p2p-foundation/sdk/stake": path.resolve(
+      "@p2pdotme/sdk/stake": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/stake.mjs",
+        "node_modules/@p2pdotme/sdk/dist/stake.mjs",
       ),
-      "@p2p-foundation/sdk/zkkyc": path.resolve(
+      "@p2pdotme/sdk/zkkyc": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/zkkyc.mjs",
+        "node_modules/@p2pdotme/sdk/dist/zkkyc.mjs",
       ),
-      "@p2p-foundation/sdk": path.resolve(
+      "@p2pdotme/sdk": path.resolve(
         __dirname,
-        "node_modules/@p2p-foundation/sdk/dist/index.mjs",
+        "node_modules/@p2pdotme/sdk/dist/index.mjs",
       ),
       "@": path.resolve(__dirname, "./src"),
       "@tests": path.resolve(__dirname, "./tests"),

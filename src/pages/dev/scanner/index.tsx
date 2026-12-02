@@ -1,5 +1,5 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
-import type { QRParserError } from "@p2p-foundation/sdk/qr-parsers";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
+import type { QRParserError } from "@p2pdotme/sdk/qr-parsers";
 import { RotateCcw } from "lucide-react";
 import type { Result } from "neverthrow";
 import { useState } from "react";

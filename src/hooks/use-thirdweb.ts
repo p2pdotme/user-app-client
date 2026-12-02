@@ -1,5 +1,5 @@
-import { createRelayIdentity } from "@p2p-foundation/sdk/orders";
-import { useFraudEngine } from "@p2p-foundation/sdk/react";
+import { createRelayIdentity } from "@p2pdotme/sdk/orders";
+import { useFraudEngine } from "@p2pdotme/sdk/react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { useCallback, useEffect, useMemo } from "react";

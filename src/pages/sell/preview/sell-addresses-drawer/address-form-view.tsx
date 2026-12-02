@@ -1,4 +1,4 @@
-import { CURRENCY } from "@p2p-foundation/sdk/country";
+import { CURRENCY } from "@p2pdotme/sdk/country";
 import { ArrowLeftCircle, Clipboard, Trash2, X } from "lucide-react";
 import { motion } from "motion/react";
 import type { UseFormReturn } from "react-hook-form";

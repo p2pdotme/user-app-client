@@ -1,8 +1,8 @@
-import { useStake } from "@p2p-foundation/sdk/react";
+import { useStake } from "@p2pdotme/sdk/react";
 import type {
   GetStakeBoostConfigParams,
   StakeStatus,
-} from "@p2p-foundation/sdk/stake";
+} from "@p2pdotme/sdk/stake";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ResultAsync } from "neverthrow";
 import { useMemo } from "react";

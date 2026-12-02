@@ -1,4 +1,4 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import {
   COUNTRY_OPTIONS,
   CURRENCY_META_DATA,

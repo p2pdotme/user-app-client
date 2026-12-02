@@ -1,7 +1,4 @@
-import {
-  type CurrencyCode,
-  getTransferWarning,
-} from "@p2p-foundation/sdk/country";
+import { type CurrencyCode, getTransferWarning } from "@p2pdotme/sdk/country";
 import { AlertTriangle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";

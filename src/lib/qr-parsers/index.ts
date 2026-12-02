@@ -1,11 +1,11 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
-import { getCountryOption } from "@p2p-foundation/sdk/country";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
+import { getCountryOption } from "@p2pdotme/sdk/country";
 import {
   type ParsedQR,
   parseQR,
   QRParserError,
   type SupportedCurrency,
-} from "@p2p-foundation/sdk/qr-parsers";
+} from "@p2pdotme/sdk/qr-parsers";
 import { err } from "neverthrow";
 
 export type { ParsedQR, SupportedCurrency };
@@ -26,7 +26,7 @@ export async function parseQRData(
   if (parseResult.isErr()) return parseResult;
 
   // Same catalog rule as SELL upload (PEN CRC, VEN merchantId, BOB envelope). Lives here so
-  // a stale `@p2p-foundation/sdk/qr-parsers` prebundle cannot accept a blob that
+  // a stale `@p2pdotme/sdk/qr-parsers` prebundle cannot accept a blob that
   // `validateQr` already rejects.
   const validateQr = getCountryOption(currency)?.validateQr;
   if (validateQr && !validateQr(qrData.trim())) {

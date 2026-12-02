@@ -1,6 +1,6 @@
-import { createLocalStorageRelayStore } from "@p2p-foundation/sdk/orders";
-import { SdkProvider as P2pdotmeProvider } from "@p2p-foundation/sdk/react";
 import { CONTRACT_ADDRESSES } from "@p2pdotme";
+import { createLocalStorageRelayStore } from "@p2pdotme/sdk/orders";
+import { SdkProvider as P2pdotmeProvider } from "@p2pdotme/sdk/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ComponentProps, useEffect } from "react";
 import { useNavigate } from "react-router";

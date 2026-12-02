@@ -1,4 +1,4 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import moment from "moment";
 import type { EnrichedSubgraphOrder } from "@/core/p2pdotme/shared/validation";
 import { COUNTRY_OPTIONS, SUPPORTED_CURRENCIES } from "@/lib/constants";

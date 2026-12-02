@@ -1,5 +1,5 @@
-import { getStoredQrPayload } from "@p2p-foundation/sdk/country";
-import { useOrders } from "@p2p-foundation/sdk/react";
+import { getStoredQrPayload } from "@p2pdotme/sdk/country";
+import { useOrders } from "@p2pdotme/sdk/react";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,

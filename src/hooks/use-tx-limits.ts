@@ -1,9 +1,9 @@
-import { useProfile, useZkkyc } from "@p2p-foundation/sdk/react";
+import { useProfile, useZkkyc } from "@p2pdotme/sdk/react";
 import type {
   LivenessSubmitParams,
   SimpleKycSubmitParams,
   SocialVerifyParams,
-} from "@p2p-foundation/sdk/zkkyc";
+} from "@p2pdotme/sdk/zkkyc";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { Address } from "thirdweb";
 import { formatUnits } from "viem";

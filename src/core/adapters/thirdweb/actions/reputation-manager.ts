@@ -1,4 +1,3 @@
-import type { ZkkycError } from "@p2p-foundation/sdk/zkkyc";
 import {
   type P2PError,
   type P2PErrorDomain,
@@ -35,6 +34,7 @@ import {
   prepareGetVotesPerEpochArgs,
   prepareGetXRpArgs,
 } from "@p2pdotme";
+import type { ZkkycError } from "@p2pdotme/sdk/zkkyc";
 import { type Result, ResultAsync } from "neverthrow";
 import { type Address, sendAndConfirmTransaction } from "thirdweb";
 import type { TransactionReceipt } from "thirdweb/transaction";

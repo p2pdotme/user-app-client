@@ -1,4 +1,4 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import { AlertTriangle, Check, Clock4, Shield, X } from "lucide-react";
 import moment from "moment";
 import { useTranslation } from "react-i18next";

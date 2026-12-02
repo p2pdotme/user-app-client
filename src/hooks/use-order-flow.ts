@@ -1,10 +1,10 @@
+import { CONTRACT_ADDRESSES } from "@p2pdotme";
 import type {
   PlaceOrderParams,
   PreparedTx,
   SetSellOrderUpiWithFiatParams,
-} from "@p2p-foundation/sdk/orders";
-import { useOrders } from "@p2p-foundation/sdk/react";
-import { CONTRACT_ADDRESSES } from "@p2pdotme";
+} from "@p2pdotme/sdk/orders";
+import { useOrders } from "@p2pdotme/sdk/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ResultAsync } from "neverthrow";
 import { useRef } from "react";

@@ -14,7 +14,7 @@ import {
   type SocialPlatform,
   type SocialVerifyParams,
   type ZkkycError,
-} from "@p2p-foundation/sdk/zkkyc";
+} from "@p2pdotme/sdk/zkkyc";
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import {

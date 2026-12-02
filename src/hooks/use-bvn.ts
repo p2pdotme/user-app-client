@@ -1,10 +1,10 @@
-import { useZkkyc } from "@p2p-foundation/sdk/react";
+import { useZkkyc } from "@p2pdotme/sdk/react";
 import {
   type BvnMethod,
   type BvnOtpMethod,
   type BvnSession,
   createBvnFlow,
-} from "@p2p-foundation/sdk/zkkyc";
+} from "@p2pdotme/sdk/zkkyc";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import type { Address } from "thirdweb";

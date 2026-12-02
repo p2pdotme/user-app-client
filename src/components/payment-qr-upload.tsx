@@ -1,5 +1,5 @@
-import type { CurrencyCode } from "@p2p-foundation/sdk/country";
-import { getCountryOption } from "@p2p-foundation/sdk/country";
+import type { CurrencyCode } from "@p2pdotme/sdk/country";
+import { getCountryOption } from "@p2pdotme/sdk/country";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

@@ -1,9 +1,9 @@
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import {
   CURRENCY,
   validateIndonesianStoredPaymentId,
   validateStoredPaymentId,
-} from "@p2p-foundation/sdk/country";
+} from "@p2pdotme/sdk/country";
 import { type ClassValue, clsx } from "clsx";
 import type { TFunction } from "i18next";
 import moment from "moment";

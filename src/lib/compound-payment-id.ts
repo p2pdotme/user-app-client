@@ -3,7 +3,7 @@
  * Packed currencies (`qr||field|field`) go through the SDK catalog helpers.
  */
 
-import type { CurrencyCode as CurrencyType } from "@p2p-foundation/sdk";
+import type { CurrencyCode as CurrencyType } from "@p2pdotme/sdk";
 import {
   assignStoredPaymentIdToFieldValues,
   deserializeCompoundPaymentId,
@@ -14,7 +14,7 @@ import {
   resolveIndonesianStoredPaymentIdDisplay,
   serializeCompoundPaymentId,
   usesPackedPaymentId,
-} from "@p2p-foundation/sdk/country";
+} from "@p2pdotme/sdk/country";
 import { PAYMENT_ID_FIELDS, type PaymentIdFieldConfig } from "@/lib/constants";
 
 export {
