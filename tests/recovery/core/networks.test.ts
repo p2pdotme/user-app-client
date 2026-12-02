@@ -110,10 +110,17 @@ const EXPECTED: Record<
     decimals: 6,
     native: "USDC",
   },
+  // Added here (not in the original app)
+  ink: {
+    id: 57073,
+    usdc: "0x2D270e6886d130D724215A266106e6832161EAEd",
+    decimals: 6,
+    native: "ETH",
+  },
 };
 
 describe("network table", () => {
-  it("has the 15 expected networks", () => {
+  it("has the 16 expected networks", () => {
     expect(KEYS.sort()).toEqual(Object.keys(EXPECTED).sort());
   });
 
@@ -204,6 +211,17 @@ describe("network table", () => {
         decimals: 18,
       },
     ]);
+    expect(RECOVERY_NETWORKS.bnb.extraTokens).toEqual([
+      {
+        address: "0x55d398326f99059fF775485246999027B3197955",
+        symbol: "USDT",
+        name: "Tether USD",
+        decimals: 18,
+      },
+    ]);
+    expect(RECOVERY_NETWORKS.ink.extraTokens.map((t) => t.symbol)).toEqual([
+      "USDC.e",
+    ]);
     expect(RECOVERY_NETWORKS.ethereum.extraTokens).toEqual([]);
   });
 
@@ -216,7 +234,7 @@ describe("network table", () => {
 
 describe("RECOVERY_NETWORK_LIST", () => {
   it("lists every network once, alphabetically by label", () => {
-    expect(RECOVERY_NETWORK_LIST).toHaveLength(15);
+    expect(RECOVERY_NETWORK_LIST).toHaveLength(16);
     const labels = RECOVERY_NETWORK_LIST.map((n) => n.label);
     expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b)));
   });
