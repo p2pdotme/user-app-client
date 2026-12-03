@@ -21,6 +21,7 @@ import { cn, isIOS } from "@/lib/utils";
 import { BenefitsBanner } from "@/pages/help/components/benefits-banner";
 import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
 import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
+import { HimoraBanner } from "@/pages/help/components/himora-banner";
 import { JoinMerchantBanner } from "@/pages/help/components/join-merchant";
 import { P2PSwapBanner } from "@/pages/help/components/p2p-swap-banner";
 import { PerpsBanner } from "@/pages/help/components/perps-banner";
@@ -127,6 +128,11 @@ export function Banner() {
           {/* Proxyist Banner — first slide for everyone */}
           <CarouselItem>
             <ProxyistBanner />
+          </CarouselItem>
+
+          {/* Himora Banner — second slide for everyone */}
+          <CarouselItem>
+            <HimoraBanner />
           </CarouselItem>
 
           {/* Join Merchant Banner — first slide for ARS/BRL users */}

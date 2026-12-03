@@ -896,6 +896,9 @@ export const pt = {
     HELP_AND_SUPPORT: "Ajuda e suporte",
     HELP_AND_SUPPORT_DESCRIPTION: "Tire suas dúvidas sobre o P2P",
     HIDE_BALANCE: "Ocultar saldo",
+    HIMORA_BANNER_CTA: "Jogar grátis",
+    HIMORA_BANNER_EYEBROW: "Pokhara · Himalaia nepalês",
+    HIMORA_BANNER_TITLE: "A sorte favorece os corajosos.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "Depois de tocar em Liberar acesso, você será levado à página Meus limites.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "Lá, você verá suas recompensas.",
