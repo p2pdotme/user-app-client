@@ -1,4 +1,8 @@
 import { useTranslation } from "react-i18next";
+import horseBack from "@/assets/images/himora/horse-himal-back.svg";
+import horseBody from "@/assets/images/himora/horse-himal-body.svg";
+import horseWingFar from "@/assets/images/himora/horse-himal-wing-far.svg";
+import horseWingNear from "@/assets/images/himora/horse-himal-wing-near.svg";
 import { BannerItem } from "@/components";
 import { useAnalytics } from "@/hooks";
 import { EVENTS } from "@/lib/analytics";
@@ -235,6 +239,55 @@ function HimoraWordmark({ className }: { className?: string }) {
   );
 }
 
+/**
+ * Himal, the snow pegasus, in flight. Its layers are rendered from Himora's own
+ * HorseArt (HimalyanStones- src/ui/horse.tsx). As in horse.css, only whole
+ * layers move: the wings beat about their roots, and the body lifts on the
+ * downstroke, on Himal's 1.25 s clock.
+ */
+function FlyingHorse({ className }: { className?: string }) {
+  const layer = "pointer-events-none absolute inset-0 h-full w-full";
+  return (
+    <div className={className} style={{ aspectRatio: "160 / 138" }} aria-hidden>
+      <div
+        className="absolute inset-0"
+        style={{
+          transformOrigin: "55.58% 43%",
+          animation: "hm-lift 1.25s infinite",
+        }}>
+        <i
+          className="pointer-events-none absolute top-[12%] left-[8%] h-[76%] w-[88%] rounded-full"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(126,240,255,0.45), rgba(126,240,255,0.12) 60%, transparent)",
+            animation: "hm-glow 3.2s ease-in-out infinite",
+          }}
+        />
+        <img src={horseBack} alt="" className={layer} />
+        <img
+          src={horseWingFar}
+          alt=""
+          className={layer}
+          style={{
+            transformOrigin: "59.96% 39.38%",
+            animation: "hm-wing 1.25s -0.075s infinite",
+          }}
+        />
+        <img src={horseBody} alt="" className={layer} />
+        <img
+          src={horseWingNear}
+          alt=""
+          className={layer}
+          style={{
+            transformOrigin: "55.58% 43%",
+            animation: "hm-wing 1.25s infinite",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 // Fixed star field (left %, top %, size px, twinkle delay s)
 const STARS: readonly [number, number, number, number][] = [
   [8, 14, 1.5, 0],
@@ -272,6 +325,22 @@ export function HimoraBanner() {
         @keyframes hm-bloom { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
         @keyframes hm-enter { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
         @keyframes hm-enter-mark { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes hm-wing {
+          0% { transform: rotate(12deg); animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1); }
+          35% { transform: rotate(-48deg) scaleY(0.82); animation-timing-function: cubic-bezier(0.35, 0, 0.6, 1); }
+          70% { transform: rotate(-12deg) scale(0.93, 0.72); animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+          100% { transform: rotate(12deg); }
+        }
+        @keyframes hm-lift {
+          0% { transform: translateY(2%); animation-timing-function: cubic-bezier(0.25, 0, 0.3, 1); }
+          42% { transform: translateY(-3.6%) rotate(-1deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+          100% { transform: translateY(2%); }
+        }
+        @keyframes hm-glow { 0%, 100% { opacity: 0.7; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+        @keyframes hm-cruise { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(8px, -3px); } }
+        @media (prefers-reduced-motion: reduce) {
+          .hm-motion, .hm-motion * { animation: none !important; }
+        }
       `}</style>
 
       {/* Night sky */}
@@ -319,6 +388,15 @@ export function HimoraBanner() {
             "radial-gradient(ellipse 70% 100% at 20% 40%, rgba(4,7,15,0.75), transparent 75%)",
         }}
       />
+
+      {/* Himal flying over the range, cruising gently toward the peaks */}
+      <div
+        className="hm-motion pointer-events-none absolute top-[59%] left-[34%] w-[13%] min-w-11"
+        style={{
+          animation: `hm-enter 900ms ${EASE_OUT} 200ms both, hm-cruise 7s ease-in-out 1.1s infinite`,
+        }}>
+        <FlyingHorse className="relative w-full" />
+      </div>
 
       {/* Hairline frame */}
       <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-white/10 ring-inset" />
