@@ -145,7 +145,7 @@ function PokharaRange({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 400 80"
-      preserveAspectRatio="xMaxYMax slice"
+      preserveAspectRatio="xMaxYMax meet"
       className={className}
       aria-hidden>
       <g opacity={0.75}>
@@ -309,7 +309,7 @@ export function HimoraBanner() {
       />
 
       {/* Pokhara range, faded out on the left so the headline stays clean */}
-      <PokharaRange className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] w-full [mask-image:linear-gradient(to_right,transparent_15%,black_55%)]" />
+      <PokharaRange className="pointer-events-none absolute inset-x-0 bottom-0 h-[64%] w-full [mask-image:linear-gradient(to_right,transparent_15%,black_55%)]" />
 
       {/* Soft local shade behind the text, never greying the sky */}
       <div
