@@ -897,6 +897,9 @@ export const id = {
     HELP_AND_SUPPORT: "Bantuan & Dukungan",
     HELP_AND_SUPPORT_DESCRIPTION: "Dapatkan bantuan seputar transaksi P2P Anda",
     HIDE_BALANCE: "Sembunyikan saldo",
+    HIMORA_BANNER_CTA: "Main gratis",
+    HIMORA_BANNER_EYEBROW: "Pokhara · Himalaya Nepal",
+    HIMORA_BANNER_TITLE: "Keberuntungan berpihak pada yang berani.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "Setelah mengetuk Klaim Akses, Anda akan diarahkan ke halaman Limit Saya.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "Di sana, Anda akan melihat bonus Anda.",
