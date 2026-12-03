@@ -421,16 +421,8 @@ export function HimoraBanner() {
               className="mt-1 font-black text-[clamp(15px,4.6vw,19px)] leading-[1.08] tracking-[-0.02em]"
               style={{ color: SNOW }}>
               <span className="block truncate">{t("HIMORA_BANNER_TITLE")}</span>
-              {/* Real USDC always carries "18+" beside it (Himora BRAND.md) */}
-              <span className="flex items-center gap-1.5">
-                <span className="truncate" style={{ color: ICE }}>
-                  {t("HIMORA_BANNER_TITLE_ACCENT")}
-                </span>
-                <span
-                  className="flex-shrink-0 rounded border px-1 py-px font-bold text-[9px] leading-none tracking-normal"
-                  style={{ borderColor: `${SNOW}99`, color: SNOW }}>
-                  18+
-                </span>
+              <span className="block truncate" style={{ color: ICE }}>
+                {t("HIMORA_BANNER_TITLE_ACCENT")}
               </span>
             </h3>
           </div>
