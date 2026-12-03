@@ -1,3 +1,4 @@
+import { Play } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import horseBack from "@/assets/images/himora/horse-himal-back.svg";
 import horseBody from "@/assets/images/himora/horse-himal-body.svg";
@@ -311,6 +312,8 @@ export function HimoraBanner() {
     track(EVENTS.FEATURE, {
       status: "banner_clicked",
       bannerName: "himora",
+      // Copy variant, to compare tap-through against the earlier tagline
+      variant: "sell_for_usdc",
       location: "homescreen",
     });
     window.open(HIMORA_URL, "_blank", "noopener,noreferrer");
@@ -391,7 +394,7 @@ export function HimoraBanner() {
 
       {/* Himal flying over the range, cruising gently toward the peaks */}
       <div
-        className="hm-motion pointer-events-none absolute top-[59%] left-[34%] w-[13%] min-w-11"
+        className="hm-motion pointer-events-none absolute top-[67%] left-[29%] w-[11%] min-w-10"
         style={{
           animation: `hm-enter 900ms ${EASE_OUT} 200ms both, hm-cruise 7s ease-in-out 1.1s infinite`,
         }}>
@@ -415,9 +418,12 @@ export function HimoraBanner() {
               {t("HIMORA_BANNER_EYEBROW")}
             </p>
             <h3
-              className="mt-1 line-clamp-2 font-black text-[clamp(15px,4.6vw,19px)] leading-[1.08] tracking-[-0.02em]"
+              className="mt-1 font-black text-[clamp(15px,4.6vw,19px)] leading-[1.08] tracking-[-0.02em]"
               style={{ color: SNOW }}>
-              {t("HIMORA_BANNER_TITLE")}
+              <span className="block truncate">{t("HIMORA_BANNER_TITLE")}</span>
+              <span className="block truncate" style={{ color: ICE }}>
+                {t("HIMORA_BANNER_TITLE_ACCENT")}
+              </span>
             </h3>
           </div>
           <span
@@ -436,8 +442,9 @@ export function HimoraBanner() {
           style={{ animation: `hm-enter 600ms ${EASE_OUT} 160ms both` }}>
           <HimoraWordmark className="h-3 w-auto" />
           <span
-            className="flex-shrink-0 rounded-full px-3 py-1 font-bold text-[11px] shadow-[0_0_12px_rgba(255,201,77,0.35)] transition-transform duration-300 group-active:scale-95"
+            className="flex flex-shrink-0 items-center gap-1 rounded-full py-1 pr-3 pl-2.5 font-bold text-[11px] shadow-[0_0_12px_rgba(255,201,77,0.35)] transition-transform duration-300 group-active:scale-95"
             style={{ backgroundColor: GOLD, color: NIGHT }}>
+            <Play className="size-3 fill-current" aria-hidden />
             {t("HIMORA_BANNER_CTA")}
           </span>
         </div>
