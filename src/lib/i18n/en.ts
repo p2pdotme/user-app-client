@@ -879,8 +879,9 @@ export const en = {
     HELP_AND_SUPPORT_DESCRIPTION: "Get assistance with P2P-ing",
     HIDE_BALANCE: "Hide balance",
     HIMORA_BANNER_CTA: "Play free",
-    HIMORA_BANNER_EYEBROW: "Pokhara · Nepal Himalaya",
-    HIMORA_BANNER_TITLE: "Fortune favours the brave.",
+    HIMORA_BANNER_EYEBROW: "Browser game · No sign-up",
+    HIMORA_BANNER_TITLE: "Fly a winged horse.",
+    HIMORA_BANNER_TITLE_ACCENT: "Dig for stones.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "After tapping Claim Access, you'll be taken to your My Limits page.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "There, you'll see your rewards.",

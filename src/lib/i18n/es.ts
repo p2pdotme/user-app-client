@@ -900,8 +900,9 @@ export const es = {
     HELP_AND_SUPPORT_DESCRIPTION: "Obtén ayuda con tus operaciones P2P",
     HIDE_BALANCE: "Ocultar saldo",
     HIMORA_BANNER_CTA: "Jugar gratis",
-    HIMORA_BANNER_EYEBROW: "Pokhara · Himalaya de Nepal",
-    HIMORA_BANNER_TITLE: "La fortuna favorece a los valientes.",
+    HIMORA_BANNER_EYEBROW: "Juego web · Sin registro",
+    HIMORA_BANNER_TITLE: "Vuela un caballo alado.",
+    HIMORA_BANNER_TITLE_ACCENT: "Excava piedras.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "Después de tocar Obtener acceso, irás a tu página Mis límites.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "Allí verás tus recompensas.",
