@@ -313,7 +313,7 @@ export function HimoraBanner() {
       status: "banner_clicked",
       bannerName: "himora",
       // Copy variant, to compare tap-through against the earlier tagline
-      variant: "game_clarity",
+      variant: "play_collect_sell",
       location: "homescreen",
     });
     window.open(HIMORA_URL, "_blank", "noopener,noreferrer");
@@ -394,7 +394,7 @@ export function HimoraBanner() {
 
       {/* Himal flying over the range, cruising gently toward the peaks */}
       <div
-        className="hm-motion pointer-events-none absolute top-[59%] left-[34%] w-[13%] min-w-11"
+        className="hm-motion pointer-events-none absolute top-[67%] left-[29%] w-[11%] min-w-10"
         style={{
           animation: `hm-enter 900ms ${EASE_OUT} 200ms both, hm-cruise 7s ease-in-out 1.1s infinite`,
         }}>

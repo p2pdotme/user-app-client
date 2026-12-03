@@ -898,9 +898,9 @@ export const id = {
     HELP_AND_SUPPORT_DESCRIPTION: "Dapatkan bantuan seputar transaksi P2P Anda",
     HIDE_BALANCE: "Sembunyikan saldo",
     HIMORA_BANNER_CTA: "Main gratis",
-    HIMORA_BANNER_EYEBROW: "Game web · Tanpa daftar",
-    HIMORA_BANNER_TITLE: "Terbangkan kuda bersayap.",
-    HIMORA_BANNER_TITLE_ACCENT: "Gali batu.",
+    HIMORA_BANNER_EYEBROW: "Game gratis · Tanpa daftar",
+    HIMORA_BANNER_TITLE: "Main. Kumpulkan batu.",
+    HIMORA_BANNER_TITLE_ACCENT: "Jual kapan saja.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "Setelah mengetuk Klaim Akses, Anda akan diarahkan ke halaman Limit Saya.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "Di sana, Anda akan melihat bonus Anda.",
