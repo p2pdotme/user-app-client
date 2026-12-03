@@ -855,10 +855,10 @@ export const hi = {
     HELP_AND_SUPPORT: "हेल्प और सपोर्ट",
     HELP_AND_SUPPORT_DESCRIPTION: "P2P से जुड़ी हर मदद पाएं",
     HIDE_BALANCE: "बैलेंस छुपाएं",
-    HIMORA_BANNER_CTA: "मुफ़्त खेलें",
-    HIMORA_BANNER_EYEBROW: "मुफ़्त गेम · साइन-अप नहीं",
+    HIMORA_BANNER_CTA: "अभी खेलें",
+    HIMORA_BANNER_EYEBROW: "वेब गेम · कुछ इंस्टॉल नहीं",
     HIMORA_BANNER_TITLE: "खेलें। पत्थर इकट्ठा करें।",
-    HIMORA_BANNER_TITLE_ACCENT: "जब चाहें बेचें।",
+    HIMORA_BANNER_TITLE_ACCENT: "USDC में बेचें।",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "एक्सेस क्लेम करें पर टैप करने के बाद, आप मेरी लिमिट पेज पर पहुँच जाएंगे।",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "वहाँ आपको अपने रिवॉर्ड दिखेंगे।",

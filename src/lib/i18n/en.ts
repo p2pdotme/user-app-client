@@ -878,10 +878,10 @@ export const en = {
     HELP_AND_SUPPORT: "Help & Support",
     HELP_AND_SUPPORT_DESCRIPTION: "Get assistance with P2P-ing",
     HIDE_BALANCE: "Hide balance",
-    HIMORA_BANNER_CTA: "Play free",
-    HIMORA_BANNER_EYEBROW: "Free game · No sign-up",
+    HIMORA_BANNER_CTA: "Play now",
+    HIMORA_BANNER_EYEBROW: "Browser game · No install",
     HIMORA_BANNER_TITLE: "Play. Collect stones.",
-    HIMORA_BANNER_TITLE_ACCENT: "Sell them anytime.",
+    HIMORA_BANNER_TITLE_ACCENT: "Sell them for USDC.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "After tapping Claim Access, you'll be taken to your My Limits page.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "There, you'll see your rewards.",

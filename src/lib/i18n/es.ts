@@ -899,10 +899,10 @@ export const es = {
     HELP_AND_SUPPORT: "Ayuda y soporte",
     HELP_AND_SUPPORT_DESCRIPTION: "Obtén ayuda con tus operaciones P2P",
     HIDE_BALANCE: "Ocultar saldo",
-    HIMORA_BANNER_CTA: "Jugar gratis",
-    HIMORA_BANNER_EYEBROW: "Juego gratis · Sin registro",
+    HIMORA_BANNER_CTA: "Jugar ahora",
+    HIMORA_BANNER_EYEBROW: "Juego web · Sin instalar",
     HIMORA_BANNER_TITLE: "Juega. Colecciona piedras.",
-    HIMORA_BANNER_TITLE_ACCENT: "Véndelas cuando quieras.",
+    HIMORA_BANNER_TITLE_ACCENT: "Véndelas por USDC.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_1:
       "Después de tocar Obtener acceso, irás a tu página Mis límites.",
     HOW_TO_CLAIM_YOUR_BONUS_STEP_2: "Allí verás tus recompensas.",
