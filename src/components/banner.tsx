@@ -24,6 +24,7 @@ import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
 import { HimoraBanner } from "@/pages/help/components/himora-banner";
 import { JoinMerchantBanner } from "@/pages/help/components/join-merchant";
 import { P2PSwapBanner } from "@/pages/help/components/p2p-swap-banner";
+import { PandaBanner } from "@/pages/help/components/panda-banner";
 import { PerpsBanner } from "@/pages/help/components/perps-banner";
 import { PrizerailBanner } from "@/pages/help/components/prizerail-banner";
 import { ProxyistBanner } from "@/pages/help/components/proxyist-banner";
@@ -125,15 +126,27 @@ export function Banner() {
         className="w-full"
         opts={{ loop: true }}>
         <CarouselContent>
-          {/* Proxyist Banner — first slide for everyone */}
+          {/* Panda.fun Banner — first slide for everyone */}
+          <CarouselItem>
+            <PandaBanner />
+          </CarouselItem>
+
+          {/* Proxyist Banner — second slide for everyone */}
           <CarouselItem>
             <ProxyistBanner />
           </CarouselItem>
 
-          {/* Himora Banner — second slide for everyone */}
+          {/* Himora Banner — third slide for everyone */}
           <CarouselItem>
             <HimoraBanner />
           </CarouselItem>
+
+          {/* PrizeRail Draws Banner — fourth slide, every market except Venezuela */}
+          {showPrizerailBanner && (
+            <CarouselItem>
+              <PrizerailBanner />
+            </CarouselItem>
+          )}
 
           {/* Join Merchant Banner — first slide for ARS/BRL users */}
           {showMerchantBannerFirst && (
@@ -153,13 +166,6 @@ export function Banner() {
           {isARS && (
             <CarouselItem>
               <RedAtmBanner />
-            </CarouselItem>
-          )}
-
-          {/* PrizeRail Draws Banner — every market except Venezuela */}
-          {showPrizerailBanner && (
-            <CarouselItem>
-              <PrizerailBanner />
             </CarouselItem>
           )}
 
