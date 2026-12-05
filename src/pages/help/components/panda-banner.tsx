@@ -128,6 +128,28 @@ function Sparkle({ className, color }: { className?: string; color: string }) {
   );
 }
 
+/**
+ * Splits a line into words that pop in one after another, then do a little
+ * wave every few seconds. Splits on spaces, so it works in every locale.
+ */
+function PoppingWords({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, i) => (
+        <span
+          key={`${word}-${i}`}
+          className="inline-block whitespace-pre"
+          style={{
+            animation: `pf-pop 520ms ${SPRING} ${150 + i * 110}ms both, pf-wave 4s ease-in-out ${1.6 + i * 0.12}s infinite`,
+          }}>
+          {i < words.length - 1 ? `${word} ` : word}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function PandaBanner() {
   const { track } = useAnalytics();
   const { t, i18n } = useTranslation();
@@ -174,6 +196,13 @@ export function PandaBanner() {
           92% { transform: rotate(-3deg) scale(1.03); }
         }
         @keyframes pf-shine { 0%, 70% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(220%) skewX(-20deg); } }
+        @keyframes pf-pop {
+          0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+          70% { transform: translateY(-2px) scale(1.08); opacity: 1; }
+          100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes pf-wave { 0%, 88%, 100% { transform: translateY(0); } 93% { transform: translateY(-3px) rotate(-3deg); } }
+        @keyframes pf-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
         @keyframes pf-enter { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
         @keyframes pf-enter-mark { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         @media (prefers-reduced-motion: reduce) {
@@ -295,11 +324,15 @@ export function PandaBanner() {
               className={`mt-1 font-black leading-[1.12] ${isHindi ? "" : "tracking-[0.04em]"}`}
               style={{ color: WHITE }}>
               <span className="block truncate text-[clamp(15px,4.6vw,19px)]">
-                {t("PANDA_BANNER_TITLE")}
+                <PoppingWords text={t("PANDA_BANNER_TITLE")} />
               </span>
               <span
-                className="block truncate text-[clamp(13px,3.9vw,16px)]"
-                style={{ color: BAMBOO }}>
+                className="block truncate bg-clip-text text-[clamp(13px,3.9vw,16px)] text-transparent"
+                style={{
+                  backgroundImage: `linear-gradient(100deg, ${BAMBOO} 35%, #e9ffd9 50%, ${BAMBOO} 65%)`,
+                  backgroundSize: "250% 100%",
+                  animation: `pf-enter 700ms ${EASE_OUT} 650ms both, pf-shimmer 3.2s linear 1.4s infinite`,
+                }}>
                 {t("PANDA_BANNER_TITLE_ACCENT")}
               </span>
             </h3>
