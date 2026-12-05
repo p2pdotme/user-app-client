@@ -251,7 +251,7 @@ export function PandaBanner() {
               {t("PANDA_BANNER_EYEBROW")}
             </p>
             <h3
-              className={`mt-1 font-black leading-[1.12] ${isHindi ? "" : "tracking-[-0.02em]"}`}
+              className={`mt-1 font-black leading-[1.12] ${isHindi ? "" : "tracking-[0.04em]"}`}
               style={{ color: WHITE }}>
               <span className="block truncate text-[clamp(15px,4.6vw,19px)]">
                 {t("PANDA_BANNER_TITLE")}
