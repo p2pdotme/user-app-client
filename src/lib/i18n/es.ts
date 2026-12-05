@@ -1460,7 +1460,7 @@ export const es = {
     PAID_VIA: "Pagado a través de",
     PANDA_BANNER_CTA: "Jugar ahora",
     PANDA_BANNER_EYEBROW: "9 juegos rápidos · 18+",
-    PANDA_BANNER_TITLE: "Minijuegos con USDC.",
+    PANDA_BANNER_TITLE: "Minijuegos. Gana USDC.",
     PANDA_BANNER_TITLE_ACCENT: "El 97 % vuelve a los jugadores.",
     PASSPORT_ALREADY_VERIFIED: "Pasaporte ya verificado",
     PAY: "Pagar",

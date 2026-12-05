@@ -1371,7 +1371,7 @@ export const hi = {
     PAID_VIA: "भुगतान का तरीका",
     PANDA_BANNER_CTA: "अभी खेलें",
     PANDA_BANNER_EYEBROW: "9 छोटे गेम · 18+",
-    PANDA_BANNER_TITLE: "USDC के साथ मिनी गेम खेलें।",
+    PANDA_BANNER_TITLE: "मिनी गेम खेलें। USDC जीतें।",
     PANDA_BANNER_TITLE_ACCENT: "97% खिलाड़ियों को वापस जाता है।",
     PASSPORT_ALREADY_VERIFIED: "पासपोर्ट पहले से सत्यापित है",
     PAY: "भुगतान करें",

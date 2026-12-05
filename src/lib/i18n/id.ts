@@ -1438,7 +1438,7 @@ export const id = {
     PAID_VIA: "Dibayar via",
     PANDA_BANNER_CTA: "Main sekarang",
     PANDA_BANNER_EYEBROW: "9 game singkat · 18+",
-    PANDA_BANNER_TITLE: "Main mini game pakai USDC.",
+    PANDA_BANNER_TITLE: "Main mini game. Menangkan USDC.",
     PANDA_BANNER_TITLE_ACCENT: "97% kembali ke pemain.",
     PASSPORT_ALREADY_VERIFIED: "Paspor sudah diverifikasi",
     PAY: "Bayar",
