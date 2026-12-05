@@ -15,6 +15,7 @@ const WHITE = "#ffffff";
 const BAMBOO = "#6fdc5a";
 const BAMBOO_DEEP = "#2c8636";
 const BERRY = "#ff9cc8";
+const SUN = "#ffd23f";
 
 const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 // Panda.fun's --spring: pops and reveals with a small overshoot
@@ -99,18 +100,55 @@ const BALLOONS: readonly [number, number, string, number, number][] = [
   [58, 11, "#ff6fae", 7, 0],
   [69, 8, "#ffd23f", 8.5, 2.4],
   [49, 7, "#ff9f43", 9, 4.6],
+  [63, 9, "#4dd4c6", 7.8, 3.5],
+  [74, 7, "#8b7cff", 9.5, 1.2],
 ];
 
-// Fixed star field (left %, top %, size px, twinkle delay s)
-const STARS: readonly [number, number, number, number][] = [
-  [10, 12, 1.5, 0],
-  [28, 7, 1, 1.4],
-  [44, 18, 1, 0.5],
-  [55, 8, 1.5, 2.2],
-  [66, 26, 1, 1.1],
-  [79, 10, 1, 2.8],
-  [91, 22, 1.5, 0.8],
+// Confetti in the crew's colours (left %, top %, width px, colour, tilt deg, delay s)
+const CONFETTI: readonly [number, number, number, string, number, number][] = [
+  [8, 10, 4, "#ffd23f", 20, 0],
+  [26, 6, 3, "#ff6fae", -30, 1.4],
+  [41, 16, 4, "#5ac8fa", 45, 0.5],
+  [53, 7, 3, "#6fdc5a", -15, 2.2],
+  [64, 24, 4, "#ff9f43", 35, 1.1],
+  [80, 9, 3, "#ff6fae", -40, 2.8],
+  [90, 20, 4, "#ffd23f", 10, 0.8],
+  [35, 30, 3, "#8b7cff", 60, 1.9],
 ];
+
+/** A four-point sparkle. */
+function Sparkle({ className, color }: { className?: string; color: string }) {
+  return (
+    <svg viewBox="0 0 10 10" className={className} aria-hidden>
+      <path
+        d="M5 0 L6.1 3.9 L10 5 L6.1 6.1 L5 10 L3.9 6.1 L0 5 L3.9 3.9 Z"
+        fill={color}
+      />
+    </svg>
+  );
+}
+
+/**
+ * Splits a line into words that pop in one after another, then do a little
+ * wave every few seconds. Splits on spaces, so it works in every locale.
+ */
+function PoppingWords({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, i) => (
+        <span
+          key={`${word}-${i}`}
+          className="inline-block whitespace-pre"
+          style={{
+            animation: `pf-pop 520ms ${SPRING} ${150 + i * 110}ms both, pf-wave 4s ease-in-out ${1.6 + i * 0.12}s infinite`,
+          }}>
+          {i < words.length - 1 ? `${word} ` : word}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export function PandaBanner() {
   const { track } = useAnalytics();
@@ -130,7 +168,6 @@ export function PandaBanner() {
   return (
     <BannerItem bgColor="bg-[#14111b]">
       <style>{`
-        @keyframes pf-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
         @keyframes pf-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
         @keyframes pf-rise {
           0% { transform: translateY(0) translateX(0); opacity: 0; }
@@ -139,11 +176,33 @@ export function PandaBanner() {
           85% { opacity: 1; }
           100% { transform: translateY(-130px) translateX(-2px); opacity: 0; }
         }
-        @keyframes pf-nod {
-          0%, 70%, 100% { transform: translateY(0) rotate(0deg); }
-          78% { transform: translateY(-6px) rotate(-8deg); }
-          86% { transform: translateY(0) rotate(0deg); }
+        @keyframes pf-confetti {
+          0%, 100% { transform: translateY(0) rotate(var(--pf-tilt)); opacity: 0.45; }
+          50% { transform: translateY(-4px) rotate(calc(var(--pf-tilt) + 90deg)); opacity: 1; }
         }
+        @keyframes pf-bob { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+        @keyframes pf-hop {
+          0%, 55%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+          62% { transform: translateY(1px) scale(1.08, 0.9); }
+          72% { transform: translateY(-9px) rotate(-10deg) scale(0.95, 1.06); }
+          82% { transform: translateY(0) rotate(4deg) scale(1.05, 0.95); }
+          90% { transform: translateY(-2px) rotate(0deg) scale(1, 1); }
+        }
+        @keyframes pf-sparkle { 0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0; } 50% { transform: scale(1) rotate(90deg); opacity: 1; } }
+        @keyframes pf-wiggle {
+          0%, 80%, 100% { transform: rotate(0deg) scale(1); }
+          84% { transform: rotate(-6deg) scale(1.06); }
+          88% { transform: rotate(5deg) scale(1.06); }
+          92% { transform: rotate(-3deg) scale(1.03); }
+        }
+        @keyframes pf-shine { 0%, 70% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(220%) skewX(-20deg); } }
+        @keyframes pf-pop {
+          0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+          70% { transform: translateY(-2px) scale(1.08); opacity: 1; }
+          100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes pf-wave { 0%, 88%, 100% { transform: translateY(0); } 93% { transform: translateY(-3px) rotate(-3deg); } }
+        @keyframes pf-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
         @keyframes pf-enter { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
         @keyframes pf-enter-mark { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         @media (prefers-reduced-motion: reduce) {
@@ -169,18 +228,21 @@ export function PandaBanner() {
           }}
         />
 
-        {STARS.map(([left, top, size, delay]) => (
+        {CONFETTI.map(([left, top, width, color, tilt, delay]) => (
           <span
             key={`${left}-${top}`}
-            className="absolute rounded-full"
-            style={{
-              left: `${left}%`,
-              top: `${top}%`,
-              width: size,
-              height: size,
-              backgroundColor: WHITE,
-              animation: `pf-twinkle 3.2s ease-in-out ${delay}s infinite`,
-            }}
+            className="absolute rounded-[1px]"
+            style={
+              {
+                left: `${left}%`,
+                top: `${top}%`,
+                width,
+                height: width * 1.8,
+                backgroundColor: color,
+                "--pf-tilt": `${tilt}deg`,
+                animation: `pf-confetti 3.4s ease-in-out ${delay}s infinite`,
+              } as React.CSSProperties
+            }
           />
         ))}
 
@@ -193,18 +255,26 @@ export function PandaBanner() {
               animation: `pf-rise ${duration}s ease-in-out ${delay}s infinite both`,
             }}>
             <span
-              className="block rounded-[50%_50%_48%_48%]"
+              className="block"
               style={{
-                width: size,
-                height: size * 1.18,
-                backgroundColor: color,
-                boxShadow: "inset -2px -2px 0 rgba(18,15,23,0.18)",
-              }}
-            />
-            <span
-              className="mx-auto block w-px bg-white/40"
-              style={{ height: size * 0.9 }}
-            />
+                transformOrigin: "50% 100%",
+                animation: `pf-bob ${duration / 3}s ease-in-out ${delay}s infinite`,
+              }}>
+              <span
+                className="block rounded-[50%_50%_48%_48%]"
+                style={{
+                  width: size,
+                  height: size * 1.18,
+                  backgroundColor: color,
+                  boxShadow:
+                    "inset -2px -2px 0 rgba(18,15,23,0.18), inset 2px 2px 0 rgba(255,255,255,0.35)",
+                }}
+              />
+              <span
+                className="mx-auto block w-px bg-white/40"
+                style={{ height: size * 0.9 }}
+              />
+            </span>
           </span>
         ))}
 
@@ -254,26 +324,38 @@ export function PandaBanner() {
               className={`mt-1 font-black leading-[1.12] ${isHindi ? "" : "tracking-[0.04em]"}`}
               style={{ color: WHITE }}>
               <span className="block truncate text-[clamp(15px,4.6vw,19px)]">
-                {t("PANDA_BANNER_TITLE")}
+                <PoppingWords text={t("PANDA_BANNER_TITLE")} />
               </span>
               <span
-                className="block truncate text-[clamp(13px,3.9vw,16px)]"
-                style={{ color: BAMBOO }}>
+                className="block truncate bg-clip-text text-[clamp(13px,3.9vw,16px)] text-transparent"
+                style={{
+                  backgroundImage: `linear-gradient(100deg, ${BAMBOO} 35%, #e9ffd9 50%, ${BAMBOO} 65%)`,
+                  backgroundSize: "250% 100%",
+                  animation: `pf-enter 700ms ${EASE_OUT} 650ms both, pf-shimmer 3.2s linear 1.4s infinite`,
+                }}>
                 {t("PANDA_BANNER_TITLE_ACCENT")}
               </span>
             </h3>
           </div>
           <span
-            className="flex-shrink-0 transition-transform duration-300 group-hover:scale-110 group-active:scale-95"
+            className="relative flex-shrink-0 transition-transform duration-300 group-hover:scale-110 group-active:scale-95"
             style={{ animation: `pf-enter-mark 700ms ${SPRING} 300ms both` }}>
             <img
               src={pandaMark}
               alt=""
-              className="h-10 w-auto drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+              className="h-11 w-auto drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
               style={{
-                transformOrigin: "50% 90%",
-                animation: "pf-nod 3.6s ease-in-out 1s infinite",
+                transformOrigin: "50% 100%",
+                animation: "pf-hop 2.6s ease-in-out 1s infinite",
               }}
+            />
+            <Sparkle
+              color={SUN}
+              className="-top-1 -left-2 absolute size-2.5 [animation:pf-sparkle_1.8s_ease-in-out_infinite]"
+            />
+            <Sparkle
+              color={BERRY}
+              className="-right-1.5 absolute top-3 size-2 [animation:pf-sparkle_1.8s_ease-in-out_0.9s_infinite]"
             />
           </span>
         </div>
@@ -288,14 +370,19 @@ export function PandaBanner() {
             className="h-3 w-auto flex-shrink-0"
           />
           <span
-            className="flex flex-shrink-0 items-center gap-1 rounded-full py-1 pr-3 pl-2.5 font-bold text-[11px] transition-transform duration-100 group-active:translate-y-[2px]"
+            className="relative flex flex-shrink-0 items-center gap-1 overflow-hidden rounded-full py-1 pr-3 pl-2.5 font-bold text-[11px] transition-transform duration-100 group-active:translate-y-[2px]"
             style={{
               backgroundColor: BAMBOO,
               color: PANDA_BLACK,
               boxShadow: `0 2px 0 ${BAMBOO_DEEP}, 0 0 12px rgba(111,220,90,0.35)`,
+              animation: "pf-wiggle 3.5s ease-in-out 1.5s infinite",
             }}>
-            <Play className="size-3 fill-current" aria-hidden />
-            {t("PANDA_BANNER_CTA")}
+            <span
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/50 blur-[2px]"
+              style={{ animation: "pf-shine 3.5s ease-in-out 1.5s infinite" }}
+            />
+            <Play className="relative size-3 fill-current" aria-hidden />
+            <span className="relative">{t("PANDA_BANNER_CTA")}</span>
           </span>
         </div>
       </button>
