@@ -288,7 +288,7 @@ export function PandaBanner() {
             alt="Panda.fun"
             className="h-3 w-auto flex-shrink-0"
           />
-          <p className="min-w-0 flex-1 truncate text-center font-medium text-[8px] text-white/60 leading-none">
+          <p className="line-clamp-2 min-w-0 flex-1 text-center font-medium text-[8px] text-white/70 leading-tight">
             {t("PANDA_BANNER_FOOTNOTE")}
           </p>
           <span
