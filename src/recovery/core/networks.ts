@@ -36,7 +36,8 @@ export type RecoveryNetworkKey =
   | "robinhood"
   | "xlayer"
   | "arc"
-  | "ink";
+  | "ink"
+  | "soneium";
 
 export type RecoveryTokenConfig = {
   address: Address;
@@ -315,6 +316,20 @@ const NETWORK_SPECS: Record<RecoveryNetworkKey, NetworkSpec> = {
         decimals: 6,
       },
     ],
+  },
+  soneium: {
+    label: "Soneium",
+    id: 1868,
+    name: "Soneium",
+    native: ETHER,
+    rpc: "https://rpc.soneium.org",
+    explorer: {
+      name: "Soneium Explorer",
+      url: "https://soneium.blockscout.com",
+    },
+    hasBundler: false, // Pimlico does not support Soneium
+    // Circle's bridged USDC standard; reports its symbol as USDC.e on-chain
+    usdcAddress: "0xbA9986D2381edf1DA03B0B9c1f8b00dc4AacC369",
   },
 };
 

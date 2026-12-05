@@ -117,10 +117,16 @@ const EXPECTED: Record<
     decimals: 6,
     native: "ETH",
   },
+  soneium: {
+    id: 1868,
+    usdc: "0xbA9986D2381edf1DA03B0B9c1f8b00dc4AacC369",
+    decimals: 6,
+    native: "ETH",
+  },
 };
 
 describe("network table", () => {
-  it("has the 16 expected networks", () => {
+  it("has the 17 expected networks", () => {
     expect(KEYS.sort()).toEqual(Object.keys(EXPECTED).sort());
   });
 
@@ -184,11 +190,11 @@ describe("network table", () => {
     }
   });
 
-  it("has no bundler for zkSync Era and X Layer only", () => {
+  it("has no bundler for zkSync Era, X Layer and Soneium only", () => {
     const withoutBundler = KEYS.filter(
       (k) => RECOVERY_NETWORKS[k].bundlerUrl === null,
     );
-    expect(withoutBundler.sort()).toEqual(["xlayer", "zksync"]);
+    expect(withoutBundler.sort()).toEqual(["soneium", "xlayer", "zksync"]);
   });
 
   it("keeps the per-network token and scan overrides", () => {
@@ -223,6 +229,7 @@ describe("network table", () => {
       "USDC.e",
     ]);
     expect(RECOVERY_NETWORKS.ethereum.extraTokens).toEqual([]);
+    expect(RECOVERY_NETWORKS.soneium.extraTokens).toEqual([]);
   });
 
   it("represents the native coin as the zero address", () => {
@@ -234,7 +241,7 @@ describe("network table", () => {
 
 describe("RECOVERY_NETWORK_LIST", () => {
   it("lists every network once, alphabetically by label", () => {
-    expect(RECOVERY_NETWORK_LIST).toHaveLength(16);
+    expect(RECOVERY_NETWORK_LIST).toHaveLength(17);
     const labels = RECOVERY_NETWORK_LIST.map((n) => n.label);
     expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b)));
   });
@@ -295,5 +302,6 @@ describe("bundler URLs", () => {
     expect(RECOVERY_NETWORKS.monad.bundlerUrl).toContain("/v2/143/rpc");
     expect(RECOVERY_NETWORKS.zksync.bundlerUrl).toBeNull();
     expect(RECOVERY_NETWORKS.xlayer.bundlerUrl).toBeNull();
+    expect(RECOVERY_NETWORKS.soneium.bundlerUrl).toBeNull();
   });
 });
