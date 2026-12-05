@@ -278,8 +278,7 @@ export function PandaBanner() {
           </span>
         </div>
 
-        {/* Footer: wordmark, the fairness note in the centre, and the call to
-            action in bamboo green with a toy lip */}
+        {/* Footer: wordmark + the call to action in bamboo green, with a toy lip */}
         <div
           className="flex items-center justify-between gap-2"
           style={{ animation: `pf-enter 600ms ${EASE_OUT} 160ms both` }}>
@@ -288,9 +287,6 @@ export function PandaBanner() {
             alt="Panda.fun"
             className="h-3 w-auto flex-shrink-0"
           />
-          <p className="line-clamp-2 min-w-0 flex-1 text-center font-medium text-[8px] text-white/70 leading-tight">
-            {t("PANDA_BANNER_FOOTNOTE")}
-          </p>
           <span
             className="flex flex-shrink-0 items-center gap-1 rounded-full py-1 pr-3 pl-2.5 font-bold text-[11px] transition-transform duration-100 group-active:translate-y-[2px]"
             style={{

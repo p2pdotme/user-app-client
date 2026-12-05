@@ -1405,7 +1405,6 @@ export const en = {
     PAID_VIA: "Paid via",
     PANDA_BANNER_CTA: "Play now",
     PANDA_BANNER_EYEBROW: "97% back to players · 18+",
-    PANDA_BANNER_FOOTNOTE: "Players win here. Check every round.",
     PANDA_BANNER_TITLE: "Play mini games. Win USDC.",
     PANDA_BANNER_TITLE_ACCENT: "Start with just 0.1 USDC.",
     PASSPORT_ALREADY_VERIFIED: "Passport already verified",

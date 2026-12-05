@@ -1444,7 +1444,6 @@ export const pt = {
     PAID_VIA: "Pago via",
     PANDA_BANNER_CTA: "Jogar agora",
     PANDA_BANNER_EYEBROW: "97% de volta aos jogadores · 18+",
-    PANDA_BANNER_FOOTNOTE: "Aqui o jogador também ganha. Confira cada rodada.",
     PANDA_BANNER_TITLE: "Minijogos. Ganhe USDC.",
     PANDA_BANNER_TITLE_ACCENT: "Comece com só 0,1 USDC.",
     PASSPORT_ALREADY_VERIFIED: "Passaporte já verificado",

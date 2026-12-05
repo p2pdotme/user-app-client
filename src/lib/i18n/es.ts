@@ -1460,7 +1460,6 @@ export const es = {
     PAID_VIA: "Pagado a través de",
     PANDA_BANNER_CTA: "Jugar ahora",
     PANDA_BANNER_EYEBROW: "El 97 % vuelve a los jugadores · 18+",
-    PANDA_BANNER_FOOTNOTE: "Los jugadores también ganan. Comprueba cada ronda.",
     PANDA_BANNER_TITLE: "Minijuegos. Gana USDC.",
     PANDA_BANNER_TITLE_ACCENT: "Empieza con solo 0,1 USDC.",
     PASSPORT_ALREADY_VERIFIED: "Pasaporte ya verificado",
