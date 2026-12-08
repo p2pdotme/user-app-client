@@ -20,7 +20,7 @@ export function CoinsMeBanner() {
     });
 
     // Open CoinsMe in new tab
-    window.open("https://app.coins.me", "_blank", "noopener,noreferrer");
+    window.open("https://coins.me/", "_blank", "noopener,noreferrer");
   };
 
   return (
