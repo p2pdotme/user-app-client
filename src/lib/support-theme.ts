@@ -1,4 +1,4 @@
-// Maps the app's design tokens onto the P2PTheme the @p2pdotme/widgets Support
+// Maps the app's design tokens onto the P2PTheme the @p2p-foundation/widgets Support
 // surfaces read, so the panel matches the drawer it sits in rather than
 // shipping the package default.
 //
@@ -8,7 +8,7 @@
 // whichever palette was copied and it would be wrong in the other theme, which
 // is exactly the bug goat.cash has. themeToCssVars assigns these straight
 // through as inline custom properties, so the cascade resolves them per theme.
-import type { SupportTheme } from "@p2pdotme/widgets/support";
+import type { SupportTheme } from "@p2p-foundation/widgets/support";
 
 export const SUPPORT_THEME: SupportTheme = {
   colors: {

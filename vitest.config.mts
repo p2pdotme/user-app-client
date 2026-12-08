@@ -11,9 +11,9 @@ export default defineConfig({
       // A string alias also matches every subpath under it, so each
       // "@p2pdotme/sdk/<entry>" the app imports needs its own line above the
       // bare "@p2pdotme/sdk" line, or it rewrites to index.mjs/<entry>.
-      "@p2pdotme/widgets/support": path.resolve(
+      "@p2p-foundation/widgets/support": path.resolve(
         __dirname,
-        "node_modules/@p2pdotme/widgets/dist/support.js",
+        "node_modules/@p2p-foundation/widgets/dist/support.js",
       ),
       "@p2pdotme/sdk/country": path.resolve(
         __dirname,
