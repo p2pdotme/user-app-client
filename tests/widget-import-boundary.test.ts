@@ -1,4 +1,4 @@
-// Guards the entry chunk split. @p2pdotme/widgets is a large package, and
+// Guards the entry chunk split. @p2p-foundation/widgets is a large package, and
 // only one module in this app is allowed to pull it in at runtime: chat-view.tsx,
 // the only lazily loaded module that imports the widget. Everywhere else,
 // including support-theme.ts, may reference its types with a type-only
@@ -47,7 +47,7 @@ function listSourceFiles(dir: string): string[] {
   return files;
 }
 
-// Matches three shapes that pull @p2pdotme/widgets into a module's graph as
+// Matches three shapes that pull @p2p-foundation/widgets into a module's graph as
 // a value: a named or default import with a `from` clause, a named
 // re-export with a `from` clause, and a bare side-effect import that has no
 // named clause and no `from` keyword at all. Their type-only counterparts
@@ -64,7 +64,7 @@ function listSourceFiles(dir: string): string[] {
 // requires the actual import/export/quoted-specifier shape, not just the
 // name appearing somewhere nearby.
 const WIDGET_IMPORT_RE =
-  /(?:import|export)\s+(type\s+)?[^;]*?from\s*["']@p2pdotme\/widgets(?:\/[^"']*)?["']|import\s+["']@p2pdotme\/widgets(?:\/[^"']*)?["']/g;
+  /(?:import|export)\s+(type\s+)?[^;]*?from\s*["']@p2p-foundation\/widgets(?:\/[^"']*)?["']|import\s+["']@p2p-foundation\/widgets(?:\/[^"']*)?["']/g;
 
 function widgetImportKinds(source: string): Array<"type" | "value"> {
   return [...source.matchAll(WIDGET_IMPORT_RE)].map((m) =>
@@ -73,7 +73,7 @@ function widgetImportKinds(source: string): Array<"type" | "value"> {
 }
 
 describe("widget import boundary (source-level proxy for the bundle split)", () => {
-  it("has exactly one file with a VALUE import of @p2pdotme/widgets: chat-view.tsx", () => {
+  it("has exactly one file with a VALUE import of @p2p-foundation/widgets: chat-view.tsx", () => {
     const valueImporters = listSourceFiles(SRC_ROOT)
       .filter((file) =>
         widgetImportKinds(readFileSync(file, "utf8")).includes("value"),
@@ -91,11 +91,11 @@ describe("widget import boundary (source-level proxy for the bundle split)", () 
 
     expect(
       kinds.length,
-      `${file} has no @p2pdotme/widgets import at all`,
+      `${file} has no @p2p-foundation/widgets import at all`,
     ).toBeGreaterThan(0);
     expect(
       kinds.every((kind) => kind === "type"),
-      `${file} should import @p2pdotme/widgets with a type-only import, found kinds: ${JSON.stringify(kinds)}`,
+      `${file} should import @p2p-foundation/widgets with a type-only import, found kinds: ${JSON.stringify(kinds)}`,
     ).toBe(true);
   });
 });

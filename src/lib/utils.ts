@@ -580,7 +580,7 @@ export function generateUPILink(
  * Brazil's Pix uses EMVCo QRCPS-MPM (Merchant Presented Mode). Unlike PEN —
  * where the merchant sends a complete EMVCo payload rendered verbatim — a BRL
  * merchant sends only their Pix key, so we build the scan-to-pay BR Code here.
- * Ported from @p2pdotme/widgets (src/core/pix-brcode.ts).
+ * Ported from @p2p-foundation/widgets (src/core/pix-brcode.ts).
  */
 
 type PixKeyType = "cpf" | "cnpj" | "email" | "phone" | "random";

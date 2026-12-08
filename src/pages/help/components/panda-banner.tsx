@@ -6,7 +6,7 @@ import { BannerItem } from "@/components";
 import { useAnalytics } from "@/hooks";
 import { EVENTS } from "@/lib/analytics";
 
-const PANDA_URL = "https://app.panda.fun/";
+const PANDA_URL = "https://panda.fun/";
 
 // Panda.fun palette: "the grove at dusk" (pandadotfun brand/tokens.css)
 const INK = "#14111b";
