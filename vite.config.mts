@@ -131,7 +131,7 @@ export default ({ mode }: { mode: string }) => {
         "@p2pdotme/sdk": path.resolve(__dirname, "node_modules/@p2pdotme/sdk/dist/index.mjs"),
         // Must sit above the "@p2pdotme" -> ./src/core/p2pdotme catch-all below,
         // which would otherwise resolve this to src/core/p2pdotme/widgets/support.
-        "@p2pdotme/widgets/support": path.resolve(__dirname, "node_modules/@p2pdotme/widgets/dist/support.js"),
+        "@p2p-foundation/widgets/support": path.resolve(__dirname, "node_modules/@p2p-foundation/widgets/dist/support.js"),
         "@reclaimprotocol/js-sdk": path.resolve(__dirname, "node_modules/@reclaimprotocol/js-sdk"),
         "@": path.resolve(__dirname, "./src"),
         "@p2pdotme": path.resolve(__dirname, "./src/core/p2pdotme"),

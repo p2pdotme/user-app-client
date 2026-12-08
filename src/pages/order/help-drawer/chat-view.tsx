@@ -2,7 +2,7 @@ import {
   fromThirdwebAccount,
   themeToCssVars,
   UserSupportPanel,
-} from "@p2pdotme/widgets/support";
+} from "@p2p-foundation/widgets/support";
 import { ArrowLeftCircle } from "lucide-react";
 import { motion } from "motion/react";
 import { useMemo } from "react";
@@ -36,7 +36,7 @@ export function ChatView({
 }: ChatViewProps) {
   const { t } = useTranslation();
 
-  // Built here rather than in a hook so that @p2pdotme/widgets/support is
+  // Built here rather than in a hook so that @p2p-foundation/widgets/support is
   // imported by exactly one module, which is lazily loaded. A hook in
   // src/hooks would be re-exported through the barrel that auth-guard pulls
   // in, and the whole widget would land in the entry chunk again.
