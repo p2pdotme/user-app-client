@@ -8,7 +8,7 @@ import { BannerItem } from "@/components";
 import { useAnalytics } from "@/hooks";
 import { EVENTS } from "@/lib/analytics";
 
-const HIMORA_URL = "https://app.himora.app/";
+const HIMORA_URL = "https://himora.app/";
 
 // Himora brand palette (HimalyanStones- docs/BRAND.md)
 const NIGHT = "#04070F";
