@@ -1,4 +1,4 @@
-// Config for the @p2pdotme/widgets Support surfaces — the per-order signed chat
+// Config for the @p2p-foundation/widgets Support surfaces — the per-order signed chat
 // between a user and ops, backed by the support bridge (Chatwoot behind it).
 //
 // Not to be confused with `support-chat.ts` in this same directory: that one
