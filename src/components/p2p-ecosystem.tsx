@@ -19,6 +19,8 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 
 const ECOSYSTEM_URL = "https://p2p.store";
+// Embedded view hides p2p.store's chatbot; "open in new tab" keeps the full site.
+const ECOSYSTEM_IFRAME_URL = "https://p2p.store/?chatbot=false";
 
 interface EcosystemDrawerProps {
   children: ReactNode;
@@ -65,7 +67,7 @@ export function EcosystemDrawer({ children }: EcosystemDrawerProps) {
               </div>
             )}
             <iframe
-              src={ECOSYSTEM_URL}
+              src={ECOSYSTEM_IFRAME_URL}
               title={t("P2P_ECOSYSTEM")}
               onLoad={() => setLoaded(true)}
               className="h-full w-full border-0"
