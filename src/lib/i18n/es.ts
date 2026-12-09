@@ -988,6 +988,13 @@ export const es = {
     LAST_4_DIGITS: "Últimos 4 dígitos",
     LAST_7_DAYS: "Últimos 7 días",
     LAST_7_DAYS_SHORT: "7d",
+    LEAKED_NEWS_BANNER_CTA: "Opera ya",
+    LEAKED_NEWS_BANNER_EYEBROW: "Recibiendo transmisión...",
+    LEAKED_NEWS_BANNER_TICKER_1: "Desliza los titulares",
+    LEAKED_NEWS_BANNER_TICKER_2: "Opera lo que pasará",
+    LEAKED_NEWS_BANNER_TICKER_3: "Mercados de predicción sobre noticias",
+    LEAKED_NEWS_BANNER_TITLE: "Noticias filtradas",
+    LEAKED_NEWS_BANNER_TITLE_ACCENT: "del futuro.",
     LEARN_MORE_AT: "Más información en",
     LIB_DIAMOND_CUT_ADD_FACET_CANT_BE_ADDRESS_0:
       "La faceta a añadir no puede ser la dirección(0)",

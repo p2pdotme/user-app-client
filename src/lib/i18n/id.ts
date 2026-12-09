@@ -987,6 +987,13 @@ export const id = {
     LAST_4_DIGITS: "4 digit terakhir",
     LAST_7_DAYS: "7 Hari Terakhir",
     LAST_7_DAYS_SHORT: "7h",
+    LEAKED_NEWS_BANNER_CTA: "Trade sekarang",
+    LEAKED_NEWS_BANNER_EYEBROW: "Menerima transmisi...",
+    LEAKED_NEWS_BANNER_TICKER_1: "Geser berita utama",
+    LEAKED_NEWS_BANNER_TICKER_2: "Trade apa yang terjadi berikutnya",
+    LEAKED_NEWS_BANNER_TICKER_3: "Pasar prediksi berita",
+    LEAKED_NEWS_BANNER_TITLE: "Berita bocoran",
+    LEAKED_NEWS_BANNER_TITLE_ACCENT: "dari masa depan.",
     LEARN_MORE_AT: "Pelajari lebih lanjut di",
     LIB_DIAMOND_CUT_ADD_FACET_CANT_BE_ADDRESS_0:
       "Alamat facet tidak boleh address(0)",
