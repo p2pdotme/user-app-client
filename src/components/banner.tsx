@@ -23,6 +23,7 @@ import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
 import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
 import { HimoraBanner } from "@/pages/help/components/himora-banner";
 import { JoinMerchantBanner } from "@/pages/help/components/join-merchant";
+import { LeakedNewsBanner } from "@/pages/help/components/leaked-news-banner";
 import { P2PSwapBanner } from "@/pages/help/components/p2p-swap-banner";
 import { PandaBanner } from "@/pages/help/components/panda-banner";
 import { PerpsBanner } from "@/pages/help/components/perps-banner";
@@ -141,7 +142,12 @@ export function Banner() {
             <HimoraBanner />
           </CarouselItem>
 
-          {/* PrizeRail Draws Banner — fourth slide, every market except Venezuela */}
+          {/* Leaked.news Banner — fourth slide for everyone */}
+          <CarouselItem>
+            <LeakedNewsBanner />
+          </CarouselItem>
+
+          {/* PrizeRail Draws Banner — fifth slide, every market except Venezuela */}
           {showPrizerailBanner && (
             <CarouselItem>
               <PrizerailBanner />

@@ -941,6 +941,13 @@ export const hi = {
     LAST_4_DIGITS: "आखिरी 4 अंक",
     LAST_7_DAYS: "पिछले 7 दिन",
     LAST_7_DAYS_SHORT: "7 दिन",
+    LEAKED_NEWS_BANNER_CTA: "अभी ट्रेड करें",
+    LEAKED_NEWS_BANNER_EYEBROW: "ट्रांसमिशन मिल रहा है...",
+    LEAKED_NEWS_BANNER_TICKER_1: "हेडलाइंस स्वाइप करें",
+    LEAKED_NEWS_BANNER_TICKER_2: "आगे क्या होगा, उस पर ट्रेड करें",
+    LEAKED_NEWS_BANNER_TICKER_3: "ख़बरों पर प्रेडिक्शन मार्केट",
+    LEAKED_NEWS_BANNER_TITLE: "लीक हुई ख़बरें",
+    LEAKED_NEWS_BANNER_TITLE_ACCENT: "भविष्य से।",
     LEARN_MORE_AT: "और जानें",
     LIB_DIAMOND_CUT_ADD_FACET_CANT_BE_ADDRESS_0:
       "Add facet का पता address(0) नहीं हो सकता",
