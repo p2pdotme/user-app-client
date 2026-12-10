@@ -35,7 +35,7 @@ import { Input } from "@/components/ui/input";
 import { transferUSDC } from "@/core/adapters/thirdweb/actions/usdc";
 import { viemChain } from "@/core/adapters/thirdweb/chain";
 import {
-  useDrawerKeyboardReset,
+  useDrawerKeyboardFit,
   useSounds,
   useThirdweb,
   useUSDCBalance,
@@ -624,7 +624,7 @@ export function WithdrawDrawer({ children }: { children: React.ReactNode }) {
 
   const [isScanning, setIsScanning] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
-  useDrawerKeyboardReset(contentRef);
+  useDrawerKeyboardFit(contentRef);
 
   const handleSendUSDC = () => setPage("directWithdraw");
   const handleBack = () => {
@@ -635,6 +635,7 @@ export function WithdrawDrawer({ children }: { children: React.ReactNode }) {
   return (
     <Drawer
       autoFocus={true}
+      repositionInputs={false}
       // Reset only after the close animation finishes — resetting on close
       // triggers the inner page's sideways exit while the drawer slides down.
       onAnimationEnd={(open) => {
