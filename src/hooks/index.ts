@@ -6,7 +6,6 @@ export * from "./use-campaign-claim";
 export * from "./use-cashback-config";
 export * from "./use-challenge-dispute";
 export * from "./use-dev-mode";
-export * from "./use-drawer-keyboard-reset";
 export * from "./use-event-listeners";
 export * from "./use-event-timestamp";
 export * from "./use-geo-locale";
