@@ -10,7 +10,7 @@ import {
   ScanLine,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { toast } from "sonner";
@@ -34,7 +34,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { transferUSDC } from "@/core/adapters/thirdweb/actions/usdc";
 import { viemChain } from "@/core/adapters/thirdweb/chain";
-import { useSounds, useThirdweb, useUSDCBalance } from "@/hooks";
+import {
+  useDrawerKeyboardFit,
+  useSounds,
+  useThirdweb,
+  useUSDCBalance,
+} from "@/hooks";
 import { analytics, EVENTS } from "@/lib/analytics";
 import { INTERNAL_HREFS } from "@/lib/constants";
 import { extractEvmAddressFromQr } from "@/lib/evm-address-qr";
@@ -618,6 +623,8 @@ export function WithdrawDrawer({ children }: { children: React.ReactNode }) {
   );
 
   const [isScanning, setIsScanning] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useDrawerKeyboardFit(contentRef);
 
   const handleSendUSDC = () => setPage("directWithdraw");
   const handleBack = () => {
@@ -628,13 +635,14 @@ export function WithdrawDrawer({ children }: { children: React.ReactNode }) {
   return (
     <Drawer
       autoFocus={true}
+      repositionInputs={false}
       // Reset only after the close animation finishes — resetting on close
       // triggers the inner page's sideways exit while the drawer slides down.
       onAnimationEnd={(open) => {
         if (!open) handleBack();
       }}>
       <DrawerTrigger>{children}</DrawerTrigger>
-      <DrawerContent>
+      <DrawerContent ref={contentRef}>
         {/* Steps scroll inside the 80dvh drawer so tall ones (e.g. "USDC
             sent" with recipient + hash) never push the footer off-screen. */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
