@@ -132,19 +132,19 @@ export function Banner() {
             <PandaBanner />
           </CarouselItem>
 
-          {/* Proxyist Banner — second slide for everyone */}
+          {/* Leaked.news Banner — second slide for everyone */}
+          <CarouselItem>
+            <LeakedNewsBanner />
+          </CarouselItem>
+
+          {/* Proxyist Banner — third slide for everyone */}
           <CarouselItem>
             <ProxyistBanner />
           </CarouselItem>
 
-          {/* Himora Banner — third slide for everyone */}
+          {/* Himora Banner — fourth slide for everyone */}
           <CarouselItem>
             <HimoraBanner />
-          </CarouselItem>
-
-          {/* Leaked.news Banner — fourth slide for everyone */}
-          <CarouselItem>
-            <LeakedNewsBanner />
           </CarouselItem>
 
           {/* PrizeRail Draws Banner — fifth slide, every market except Venezuela */}
