@@ -10,7 +10,7 @@
         "@hookform/resolvers": "5.0.1",
         "@lottiefiles/dotlottie-react": "0.14.0",
         "@p2p-foundation/widgets": "1.12.0",
-        "@p2pdotme/sdk": "npm:@p2p-foundation/sdk@1.0.0",
+        "@p2pdotme/sdk": "npm:@p2p-foundation/sdk@1.0.2",
         "@radix-ui/react-popover": "1.1.14",
         "@radix-ui/react-toggle": "1.1.9",
         "@radix-ui/react-toggle-group": "1.1.10",
@@ -432,6 +432,8 @@
 
     "@farcaster/quick-auth": ["@farcaster/quick-auth@0.0.6", "", { "dependencies": { "jose": "^5.2.3", "zod": "^3.25.1" }, "peerDependencies": { "typescript": "5.8.3" } }, "sha512-tiZndhpfDtEhaKlkmS5cVDuS+A/tafqZT3y9I44rC69m3beJok6e8dIH2JhxVy3EvOWTyTBnrmNn6GOOh+qK6A=="],
 
+    "@fingerprint/agent": ["@fingerprint/agent@4.1.9", "", {}, "sha512-oIyLNdkzkGNo1B6Eq6pdjie/lE92aClgs5OtSiwZu/UU7iwjq8typiJ64hzRcTIRQpXWkSRL4k79mZfNsP+MGQ=="],
+
     "@fingerprintjs/fingerprintjs": ["@fingerprintjs/fingerprintjs@5.1.0", "", {}, "sha512-8h/CscV3xQ4KSLyXbSK8YFpZ5AaezzHfkl82mn8NJIEWNi1zLfbZSIu7MGGtx4pqa10oejhEk4u0MNutuE63Fw=="],
 
     "@floating-ui/core": ["@floating-ui/core@1.7.5", "", { "dependencies": { "@floating-ui/utils": "^0.2.11" } }, "sha512-1Ih4WTWyw0+lKyFMcBHGbb5U5FtuHJuujoyyr5zTaWS5EYMeT6Jb2AuDeftsCsEuchO+mM2ij5+q9crhydzLhQ=="],
@@ -562,7 +564,7 @@
 
     "@p2p-foundation/widgets": ["@p2p-foundation/widgets@1.12.0", "", { "dependencies": { "@p2pdotme/sdk": "^1.2.23" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18", "viem": ">=2" } }, "sha512-dYRWK3o2EcrQVBYm7XtybR8gi2USr6zaMGaqyipW3N0XpUZsnrZu9T+YJI6+zrnTxsi0twgYD7o/qBVqvJX/Jw=="],
 
-    "@p2pdotme/sdk": ["@p2p-foundation/sdk@1.0.0", "", { "dependencies": { "@fingerprintjs/fingerprintjs": "5.1.0", "@seontechnologies/seon-javascript-sdk": "6.10.2", "neverthrow": "8.2.0", "viem": "2.47.6", "zod": "4.3.6" }, "peerDependencies": { "@reclaimprotocol/js-sdk": "^5", "@zkpassport/sdk": ">=0.12.4 <0.15.0", "react": "18 || ^19" }, "optionalPeers": ["@reclaimprotocol/js-sdk", "@zkpassport/sdk"] }, "sha512-ISF4GvPltH2mBvC4R31V+Xuld7LdLBxsW9Na0EGW0RjOb++SnfYqbEy62eme8H6lnV9EIbK8tJw7OfGU/cHdsg=="],
+    "@p2pdotme/sdk": ["@p2p-foundation/sdk@1.0.2", "", { "dependencies": { "@fingerprint/agent": "4.1.9", "@fingerprintjs/fingerprintjs": "5.1.0", "@seontechnologies/seon-javascript-sdk": "6.10.2", "neverthrow": "8.2.0", "viem": "2.47.6", "zod": "4.3.6" }, "peerDependencies": { "@reclaimprotocol/js-sdk": "^5", "@zkpassport/sdk": ">=0.12.4 <0.15.0", "react": "18 || ^19" }, "optionalPeers": ["@reclaimprotocol/js-sdk", "@zkpassport/sdk"] }, "sha512-onkaGfAnj/oRaQ2s1i/NWpF94rCPP/wuU9PxAqXo2bG2x+O3nqMecUJ4hxGS00OcNppzsn0C92ALRdIAQXB8kw=="],
 
     "@passwordless-id/webauthn": ["@passwordless-id/webauthn@2.3.5", "", {}, "sha512-b/Nrsd9nkkLAKDybUmgQOLcjF5eILO3vjo6uVsvmCGD0XDacGB9b8wFnZGMnBMqvu8eDl5wYGrZ9PoaZ1ODlhw=="],
 
