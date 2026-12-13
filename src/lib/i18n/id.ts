@@ -2167,6 +2167,7 @@ export const id = {
     TASK_INSTAGRAM_VERIFICATION: "Diperoleh dari verifikasi Instagram",
     TASK_KYC_VERIFICATION: "Diperoleh dari verifikasi identitas (KYC)",
     TASK_LINKEDIN_VERIFICATION: "Diperoleh dari verifikasi LinkedIn",
+    TASK_LIVENESS_VERIFICATION: "Diperoleh dari pemeriksaan liveness",
     TASK_LYING_PAID_DEDUCTION:
       "Dipotong karena menandai pesanan sebagai Dibayar secara tidak jujur",
     TASK_MARKETING_CAMPAIGN: "Kampanye Pemasaran",

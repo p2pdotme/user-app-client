@@ -29,6 +29,7 @@ const getTaskTitle = (
     15: t("TASK_BINANCE_VERIFICATION"),
     16: t("TASK_KYC_VERIFICATION"),
     17: t("TASK_BVN_VERIFICATION"),
+    18: t("TASK_LIVENESS_VERIFICATION"),
   };
   return taskTitles[taskType] || t("TASK_UNKNOWN", { taskType });
 };

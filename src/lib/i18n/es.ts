@@ -2204,6 +2204,7 @@ export const es = {
     TASK_INSTAGRAM_VERIFICATION: "Ganado por verificación de Instagram",
     TASK_KYC_VERIFICATION: "Ganado por verificación de identidad (KYC)",
     TASK_LINKEDIN_VERIFICATION: "Ganado por verificación de LinkedIn",
+    TASK_LIVENESS_VERIFICATION: "Ganado por prueba de vida",
     TASK_LYING_PAID_DEDUCTION:
       "Descontado por marcar falsamente un pedido como pagado",
     TASK_MARKETING_CAMPAIGN: "Campaña de marketing",
