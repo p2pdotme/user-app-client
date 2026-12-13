@@ -2124,6 +2124,7 @@ export const en = {
     TASK_INSTAGRAM_VERIFICATION: "Earned for Instagram verification",
     TASK_KYC_VERIFICATION: "Earned for Identity (KYC) verification",
     TASK_LINKEDIN_VERIFICATION: "Earned for LinkedIn verification",
+    TASK_LIVENESS_VERIFICATION: "Earned for liveness check",
     TASK_LYING_PAID_DEDUCTION:
       "Deducted due to lying while marking order as Paid",
     TASK_MARKETING_CAMPAIGN: "Marketing Campaign",
