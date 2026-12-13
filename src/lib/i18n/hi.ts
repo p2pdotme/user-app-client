@@ -2075,6 +2075,7 @@ export const hi = {
     TASK_INSTAGRAM_VERIFICATION: "Instagram सत्यापन के लिए मिला",
     TASK_KYC_VERIFICATION: "पहचान (KYC) सत्यापन के लिए मिला",
     TASK_LINKEDIN_VERIFICATION: "LinkedIn सत्यापन के लिए मिला",
+    TASK_LIVENESS_VERIFICATION: "लाइवनेस चेक के लिए मिला",
     TASK_LYING_PAID_DEDUCTION:
       "ऑर्डर को गलत तरीके से भुगतान किया हुआ मार्क करने की वजह से काटा गया",
     TASK_MARKETING_CAMPAIGN: "मार्केटिंग कैंपेन",
