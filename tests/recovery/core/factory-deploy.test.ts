@@ -9,8 +9,7 @@ const CREATE2_DEPLOYER = "0x4e59b44847b379578588920cA78FbF26c0B4956C";
 const FACTORY = RECOVERY_NETWORKS.optimism.factoryAddress;
 const ENTRY_POINT = RECOVERY_NETWORKS.optimism.entryPoint;
 const DEPLOY_DATA = `0x${"ab".repeat(80)}` as const;
-const SENDER = { address: "0x00000000000000000000000000000000000000f6" };
-const OWNER = "0x00000000000000000000000000000000000000a1";
+const OWNER = { address: "0x00000000000000000000000000000000000000a1" };
 const TX = `0x${"77".repeat(32)}` as const;
 
 const mocks = vi.hoisted(() => ({
@@ -20,7 +19,7 @@ const mocks = vi.hoisted(() => ({
   waitForCode: vi.fn(),
   getBalance: vi.fn(),
   getDirectSenderAccount: vi.fn(),
-  getOwnerAddress: vi.fn(),
+  getOwnerAccount: vi.fn(),
   send: vi.fn(),
   getTransaction: vi.fn(),
   createPublicClient: vi.fn(),
@@ -38,7 +37,7 @@ vi.mock("@/recovery/core/account", () => ({
 }));
 vi.mock("@/recovery/core/signer", () => ({
   getDirectSenderAccount: mocks.getDirectSenderAccount,
-  getOwnerAddress: mocks.getOwnerAddress,
+  getOwnerAccount: mocks.getOwnerAccount,
 }));
 vi.mock("thirdweb", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -58,9 +57,8 @@ beforeEach(() => {
   mocks.hasCode.mockReset().mockResolvedValue(true);
   mocks.waitForCode.mockReset().mockResolvedValue(true);
   mocks.getBalance.mockReset().mockResolvedValue(10n);
-  mocks.getDirectSenderAccount.mockReset().mockResolvedValue(SENDER);
-  // By default the sender is a relaying smart wallet, not the owner itself
-  mocks.getOwnerAddress.mockReset().mockReturnValue(OWNER);
+  mocks.getDirectSenderAccount.mockReset();
+  mocks.getOwnerAccount.mockReset().mockReturnValue(OWNER);
   mocks.send
     .mockReset()
     .mockResolvedValue({ status: "success", transactionHash: TX });
@@ -111,7 +109,7 @@ describe("deployFactory", () => {
     expect(result).toEqual({ txHash: TX });
     expect(mocks.send).toHaveBeenCalledTimes(1);
     const [{ account, transaction }] = mocks.send.mock.calls[0];
-    expect(account).toBe(SENDER);
+    expect(account).toBe(OWNER);
     expect(transaction.to).toBe(CREATE2_DEPLOYER);
     expect(transaction.data).toBe(DEPLOY_DATA);
     expect(transaction.chain).toBe(RECOVERY_NETWORKS.optimism.thirdwebChain);
@@ -147,15 +145,32 @@ describe("deployFactory", () => {
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
-  it("asks for native coin when the owner pays the gas itself and has none", async () => {
-    mocks.getOwnerAddress.mockReturnValue(SENDER.address);
+  it("asks the owner for native coin when it has none", async () => {
     mocks.getBalance.mockResolvedValue(0n);
     const err = await deployFactory({} as never, "optimism").catch((e) => e);
     expect(err.code).toBe("InsufficientGas");
-    expect(err.fundingAddress).toBe(SENDER.address);
+    expect(err.fundingAddress).toBe(OWNER.address);
     expect(err.message).toContain("ETH");
-    expect(mocks.getBalance).toHaveBeenCalledWith({ address: SENDER.address });
+    expect(mocks.getBalance).toHaveBeenCalledWith({ address: OWNER.address });
     expect(mocks.send).not.toHaveBeenCalled();
+  });
+
+  it("asks the owner for native coin when its balance can't cover the fee", async () => {
+    mocks.send.mockRejectedValue(
+      new Error("insufficient funds for gas * price + value"),
+    );
+    const err = await deployFactory({} as never, "optimism").catch((e) => e);
+    expect(err.code).toBe("InsufficientGas");
+    expect(err.fundingAddress).toBe(OWNER.address);
+    expect(mocks.waitForCode).not.toHaveBeenCalled();
+  });
+
+  it("passes any other send failure through untouched", async () => {
+    const rejection = new Error("User rejected the request");
+    mocks.send.mockRejectedValue(rejection);
+    await expect(deployFactory({} as never, "optimism")).rejects.toBe(
+      rejection,
+    );
   });
 
   it("fails with FactoryDeployFailed when the deployment transaction reverts", async () => {
@@ -174,17 +189,19 @@ describe("deployFactory", () => {
     });
   });
 
-  // Regression (fixed in src/recovery/core/factory.ts):
-  // on bundler networks the sender is a *detached, sponsorGas smart wallet*
-  // (its address is not the user's account and holds no native coin by design),
-  // yet deployFactory demands a non-zero balance on that address first, so a
-  // sponsored deployment can never start. The original app sent from the admin EOA.
-  it("does not demand native coin from a sponsored smart-wallet sender", async () => {
-    mocks.getBalance.mockResolvedValue(0n);
-    // getDirectSenderAccount returns the detached sponsored smart wallet here
-    // (see signer.test.ts), whose balance is legitimately zero.
-    await expect(deployFactory({} as never, "optimism")).resolves.toEqual({
-      txHash: TX,
-    });
-  });
+  // Regression: the deployment used to be relayed by a detached sponsorGas
+  // smart wallet. The factory's init code ends with the EntryPoint address (a
+  // constructor argument), and Thirdweb's paymaster refuses any callData that
+  // references the EntryPoint ("nested bundles are not sponsored"), so on every
+  // bundler network (Arc, opBNB, HyperLiquid...) the deployment always failed.
+  it.each(["arc", "opbnb", "hyperliquid"] as const)(
+    "sends the deployment on %s from the owner EOA, never a sponsored relay",
+    async (network) => {
+      await deployFactory({} as never, network);
+      expect(mocks.getDirectSenderAccount).not.toHaveBeenCalled();
+      const [{ account, transaction }] = mocks.send.mock.calls[0];
+      expect(account).toBe(OWNER);
+      expect(transaction.chain).toBe(RECOVERY_NETWORKS[network].thirdwebChain);
+    },
+  );
 });
