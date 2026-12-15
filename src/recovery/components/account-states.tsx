@@ -1,4 +1,5 @@
 import { AlertTriangle, Loader2, RotateCcw, Wrench } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { RECOVERY_NETWORKS, type RecoveryNetworkKey } from "@/recovery/core";
 import { useDeployFactory } from "@/recovery/hooks";
 import { toErrorDetail } from "@/recovery/lib/format";
+import { FundingDrawer } from "./funding-drawer";
 
 export function AccountSkeleton() {
   return (
@@ -53,17 +55,24 @@ interface FactoryMissingProps {
 
 /**
  * The account factory has no code on this network, so no address can be
- * derived until someone deploys it. Any user can do that once.
+ * derived until someone deploys it. Any user can do that once, paying the gas
+ * from their own (owner) wallet.
  */
 export function FactoryMissing({ network }: FactoryMissingProps) {
   const { t } = useTranslation();
   const deployFactory = useDeployFactory(network);
+  const [fundingAddress, setFundingAddress] = useState<string | null>(null);
   const { label, chain } = RECOVERY_NETWORKS[network];
   const symbol = chain.nativeCurrency.symbol;
 
   const handleDeploy = () => {
     deployFactory.mutate(undefined, {
       onSuccess: () => toast.success(t("RECOVERY_DEPLOY_FACTORY_SUCCESS")),
+      onError: (error) => {
+        if (error.code === "InsufficientGas" && error.fundingAddress) {
+          setFundingAddress(error.fundingAddress);
+        }
+      },
     });
   };
 
@@ -106,6 +115,12 @@ export function FactoryMissing({ network }: FactoryMissingProps) {
           t("RECOVERY_DEPLOY_FACTORY")
         )}
       </Button>
+      <FundingDrawer
+        network={network}
+        fundingAddress={fundingAddress}
+        onClose={() => setFundingAddress(null)}
+        onRetry={handleDeploy}
+      />
     </div>
   );
 }

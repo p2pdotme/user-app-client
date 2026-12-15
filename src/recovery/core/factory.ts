@@ -1,5 +1,5 @@
 import { prepareTransaction, sendAndConfirmTransaction } from "thirdweb";
-import type { Wallet } from "thirdweb/wallets";
+import type { Account, Wallet } from "thirdweb/wallets";
 import {
   type Address,
   createPublicClient,
@@ -7,6 +7,7 @@ import {
   type Hex,
   http,
   isAddressEqual,
+  type TransactionReceipt,
 } from "viem";
 import { thirdwebClient } from "@/core/adapters/thirdweb/client";
 import {
@@ -16,8 +17,12 @@ import {
   waitForCode,
 } from "./account";
 import { RecoveryError } from "./errors";
-import { RECOVERY_NETWORKS, type RecoveryNetworkKey } from "./networks";
-import { getDirectSenderAccount, getOwnerAddress } from "./signer";
+import {
+  RECOVERY_NETWORKS,
+  type RecoveryNetwork,
+  type RecoveryNetworkKey,
+} from "./networks";
+import { getOwnerAccount } from "./signer";
 
 /**
  * Deterministic deployment proxy; its calldata is a 32-byte salt followed by
@@ -31,6 +36,9 @@ const SOURCE_TX: Hex =
   "0x4d6d0a066f13ade9e4fe503f176e58de4261d2e5936a64d58fb10fe8afac8ef0";
 
 const SALT_HEX_LENGTH = 64;
+
+/** How nodes and wallets report a sender that can't pay for the gas. */
+const INSUFFICIENT_FUNDS_PATTERN = /insufficient funds/i;
 
 /**
  * Fetch the original deployment calldata and prove it creates the expected
@@ -67,10 +75,54 @@ export function verifyFactoryDeploymentData(
   }
 }
 
+function insufficientGasError(
+  network: RecoveryNetwork,
+  fundingAddress: string,
+  cause?: unknown,
+): RecoveryError {
+  const { chain } = network;
+  return new RecoveryError(
+    "InsufficientGas",
+    `Send a small amount of ${chain.nativeCurrency.symbol} on ${chain.name} to ${fundingAddress} to pay for gas, then try again`,
+    { cause, fundingAddress },
+  );
+}
+
+/** Sends the deployment, reporting an underfunded sender as InsufficientGas. */
+async function sendDeployment(
+  account: Account,
+  network: RecoveryNetwork,
+  data: Hex,
+): Promise<TransactionReceipt> {
+  try {
+    return await sendAndConfirmTransaction({
+      account,
+      transaction: prepareTransaction({
+        client: thirdwebClient,
+        chain: network.thirdwebChain,
+        to: CREATE2_DEPLOYER,
+        data,
+      }),
+    });
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : String(cause);
+    if (INSUFFICIENT_FUNDS_PATTERN.test(message)) {
+      throw insufficientGasError(network, account.address, cause);
+    }
+    throw cause;
+  }
+}
+
 /**
  * Deploy the account factory on a network by replaying its original CREATE2
  * deployment. Same salt + init code => same factory address, so smart account
  * addresses match the ones users funded. The sender only pays gas.
+ *
+ * The owner EOA sends it and pays its own gas. It cannot be relayed by a
+ * sponsored smart wallet: the factory's init code ends with the EntryPoint
+ * address (a constructor argument), and Thirdweb's paymaster refuses any
+ * callData that references the EntryPoint ("nested bundles are not
+ * sponsored"). The init code can't change without changing the factory address.
  */
 export async function deployFactory(
   wallet: Wallet,
@@ -96,35 +148,13 @@ export async function deployFactory(
 
   const data = await getFactoryDeploymentData(network.factoryAddress);
 
-  const account = await getDirectSenderAccount(wallet, key);
-  // Only a sender that pays its own gas needs a balance up front; a relaying
-  // smart wallet may be sponsored, so it is allowed to try.
-  const paysOwnGas = isAddressEqual(
-    account.address as Address,
-    getOwnerAddress(wallet),
-  );
-  const balance = paysOwnGas
-    ? await getPublicClient(key).getBalance({
-        address: account.address as Address,
-      })
-    : null;
-  if (balance === 0n) {
-    throw new RecoveryError(
-      "InsufficientGas",
-      `Send a small amount of ${network.chain.nativeCurrency.symbol} on ${chainName} to ${account.address} to pay for gas, then try again`,
-      { fundingAddress: account.address },
-    );
-  }
-
-  const receipt = await sendAndConfirmTransaction({
-    account,
-    transaction: prepareTransaction({
-      client: thirdwebClient,
-      chain: network.thirdwebChain,
-      to: CREATE2_DEPLOYER,
-      data,
-    }),
+  const account = getOwnerAccount(wallet);
+  const balance = await getPublicClient(key).getBalance({
+    address: account.address as Address,
   });
+  if (balance === 0n) throw insufficientGasError(network, account.address);
+
+  const receipt = await sendDeployment(account, network, data);
   if (receipt.status !== "success") {
     throw new RecoveryError(
       "FactoryDeployFailed",
