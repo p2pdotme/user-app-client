@@ -154,6 +154,11 @@ export const pt = {
     BROWSE_HELP_CENTER: "Acessar a Central de Ajuda",
     BROWSE_HELP_CENTER_DESCRIPTION:
       "Encontre respostas, guias e suporte para todas as suas perguntas em um só lugar.",
+    BUDDY_CLUB_BANNER_CTA: "Diga oi",
+    BUDDY_CLUB_BANNER_SUBTITLE:
+      "Voz, vídeo ou chat. A IA traduz ao vivo, nos dois sentidos.",
+    BUDDY_CLUB_BANNER_TITLE: "Diga oi para",
+    BUDDY_CLUB_BANNER_TITLE_ACCENT: "o mundo inteiro.",
     BURNER_ACCOUNT_DESCRIPTION:
       "Use uma conta bancária separada só para suas negociações de cripto. Isso mantém sua conta principal segura e facilita o acompanhamento das transações. Mantenha apenas pequenos valores nela.",
     BURNER_ACCOUNT_EXTRA_SECURITY:
