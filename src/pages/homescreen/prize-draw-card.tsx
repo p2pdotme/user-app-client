@@ -20,36 +20,81 @@ import {
 } from "@/lib/prizerail";
 
 /**
- * Homescreen entry point to the in-app PrizeRail Draws page. Shown only in
- * markets that earn draw entries (hidden at 0%; every market earns them
- * since the programme went global), and only when the programme is on and
- * the user API backing /prize-draw is configured.
- * The headline prize is fixed copy; the countdown shows once the public
- * feed has an open draw.
+ * Whether the draw shows on the homescreen: only in markets that earn draw
+ * entries (hidden at 0%; every market earns them since the programme went
+ * global), and only when the programme is on and the user API backing
+ * /prize-draw is configured.
  */
-export function PrizeDrawCard() {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
+function useIsPrizeDrawAvailable(): boolean {
   const {
     settings: { currency },
   } = useSettings();
-  const {
-    data: draws,
-    isLoading: isDrawsLoading,
-    refetch: refetchDraws,
-  } = usePrizerailDraws();
-
-  const isAvailable =
+  return (
     !!getPrizerailCampaignSlug() &&
     !!getPrizerailUserApiUrl() &&
-    getDrawEntryPercent(currency.currency as CurrencyType) > 0;
-  // A win the wallet must share before its prize is released: the one thing
-  // on this card that needs the user to act, so it leads.
+    getDrawEntryPercent(currency.currency as CurrencyType) > 0
+  );
+}
+
+/**
+ * A win the wallet must share before its prize is released. It is the one
+ * draw item that needs the user to act, so it sits right under the home
+ * banner rather than down with the draw card.
+ */
+export function PrizeWinBanner() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const isAvailable = useIsPrizeDrawAvailable();
   const { data: publicityRequests } =
     usePrizerailPublicityRequests(isAvailable);
   if (!isAvailable) return null;
   // Nothing to do while Prizerail is reviewing what the winner sent.
   const toShare = publicityRequests?.find((r) => r.status !== "in_review");
+  if (!toShare) return null;
+
+  return (
+    <section className="flex w-full pb-4">
+      <button
+        type="button"
+        onClick={() => navigate(INTERNAL_HREFS.PRIZE_DRAW)}
+        className="flex w-full items-center gap-3 rounded-xl border border-success/30 bg-success/10 px-6 py-4 text-left">
+        <PartyPopper className="size-5 shrink-0 text-success" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <p className="font-semibold text-foreground">
+            {t("PRIZERAIL_PUBLICITY_TITLE", {
+              amount: formatPrizeCents(toShare.amountCents),
+            })}
+          </p>
+          <p className="text-muted-foreground text-sm">
+            {t(
+              toShare.status === "rejected"
+                ? "PRIZERAIL_PUBLICITY_REJECTED_CTA"
+                : "PRIZERAIL_PUBLICITY_HOME_BODY",
+            )}
+          </p>
+        </div>
+        <ArrowRight className="size-5 shrink-0" />
+      </button>
+    </section>
+  );
+}
+
+/**
+ * Homescreen entry point to the in-app PrizeRail Draws page; see
+ * useIsPrizeDrawAvailable for where it shows. The headline prize is fixed
+ * copy; the countdown shows once the public feed has an open draw.
+ */
+export function PrizeDrawCard() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const {
+    data: draws,
+    isLoading: isDrawsLoading,
+    refetch: refetchDraws,
+  } = usePrizerailDraws();
+  const isAvailable = useIsPrizeDrawAvailable();
+
+  if (!isAvailable) return null;
 
   const nextDrawAt = draws?.nextDraw ? moment(draws.nextDraw.drawAt) : null;
   const hasNextDraw = !!nextDrawAt?.isValid();
@@ -59,29 +104,6 @@ export function PrizeDrawCard() {
 
   return (
     <section className="flex w-full flex-col items-center justify-center gap-3 py-4">
-      {toShare && (
-        <button
-          type="button"
-          onClick={() => navigate(INTERNAL_HREFS.PRIZE_DRAW)}
-          className="flex w-full items-center gap-3 rounded-xl border border-success/30 bg-success/10 px-6 py-4 text-left">
-          <PartyPopper className="size-5 shrink-0 text-success" />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <p className="font-semibold text-foreground">
-              {t("PRIZERAIL_PUBLICITY_TITLE", {
-                amount: formatPrizeCents(toShare.amountCents),
-              })}
-            </p>
-            <p className="text-muted-foreground text-sm">
-              {t(
-                toShare.status === "rejected"
-                  ? "PRIZERAIL_PUBLICITY_REJECTED_CTA"
-                  : "PRIZERAIL_PUBLICITY_HOME_BODY",
-              )}
-            </p>
-          </div>
-          <ArrowRight className="size-5 shrink-0" />
-        </button>
-      )}
       <button
         type="button"
         onClick={() => navigate(INTERNAL_HREFS.PRIZE_DRAW)}
