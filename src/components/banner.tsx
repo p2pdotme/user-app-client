@@ -19,6 +19,7 @@ import {
 } from "@/lib/prizerail";
 import { cn, isIOS } from "@/lib/utils";
 import { BenefitsBanner } from "@/pages/help/components/benefits-banner";
+import { BuddyClubBanner } from "@/pages/help/components/buddy-club-banner";
 import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
 import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
 import { HimoraBanner } from "@/pages/help/components/himora-banner";
@@ -127,27 +128,32 @@ export function Banner() {
         className="w-full"
         opts={{ loop: true }}>
         <CarouselContent>
-          {/* Panda.fun Banner — first slide for everyone */}
+          {/* Buddy Club Banner — first slide for everyone */}
+          <CarouselItem>
+            <BuddyClubBanner />
+          </CarouselItem>
+
+          {/* Panda.fun Banner — second slide for everyone */}
           <CarouselItem>
             <PandaBanner />
           </CarouselItem>
 
-          {/* Leaked.news Banner — second slide for everyone */}
+          {/* Leaked.news Banner — third slide for everyone */}
           <CarouselItem>
             <LeakedNewsBanner />
           </CarouselItem>
 
-          {/* Proxyist Banner — third slide for everyone */}
+          {/* Proxyist Banner — fourth slide for everyone */}
           <CarouselItem>
             <ProxyistBanner />
           </CarouselItem>
 
-          {/* Himora Banner — fourth slide for everyone */}
+          {/* Himora Banner — fifth slide for everyone */}
           <CarouselItem>
             <HimoraBanner />
           </CarouselItem>
 
-          {/* PrizeRail Draws Banner — fifth slide, every market except Venezuela */}
+          {/* PrizeRail Draws Banner — sixth slide, every market except Venezuela */}
           {showPrizerailBanner && (
             <CarouselItem>
               <PrizerailBanner />
