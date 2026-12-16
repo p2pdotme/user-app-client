@@ -149,6 +149,11 @@ export const hi = {
     BROWSE_HELP_CENTER: "हेल्प सेंटर देखें",
     BROWSE_HELP_CENTER_DESCRIPTION:
       "अपने सभी सवालों के जवाब, गाइड और सपोर्ट एक ही जगह पाएं।",
+    BUDDY_CLUB_BANNER_CTA: "हाय कहें",
+    BUDDY_CLUB_BANNER_SUBTITLE:
+      "कॉल, वीडियो या चैट। AI दोनों तरफ़ लाइव अनुवाद करता है।",
+    BUDDY_CLUB_BANNER_TITLE: "हाय बोलिए",
+    BUDDY_CLUB_BANNER_TITLE_ACCENT: "पूरी दुनिया को।",
     BURNER_ACCOUNT_DESCRIPTION:
       "क्रिप्टो ट्रेड्स के लिए अलग बैंक खाता इस्तेमाल करें। इससे आपका मुख्य बैंक खाता सुरक्षित रहता है और लेन-देन ट्रैक करना आसान होता है। इसमें सिर्फ़ थोड़ी राशि ही रखें।",
     BURNER_ACCOUNT_EXTRA_SECURITY: "वैकल्पिक बैंक खाता = अतिरिक्त सुरक्षा",
