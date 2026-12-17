@@ -67,40 +67,6 @@ function GoatFace(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-// Small P2P reward coin used in the highlight chip.
-function P2PCoin(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      {...props}>
-      <circle
-        cx="12"
-        cy="12"
-        r="10.25"
-        fill={AMBER}
-        stroke={INK}
-        strokeWidth="1.5"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="7"
-        fill="none"
-        stroke={INK}
-        strokeWidth="1"
-        opacity="0.35"
-      />
-      <path
-        d="M9.4 15.6V8.4h3.1c1.55 0 2.55.95 2.55 2.4s-1 2.4-2.55 2.4h-1.35v2.4H9.4Zm1.75-3.85h1.1c.6 0 .95-.35.95-.95s-.35-.95-.95-.95h-1.1v1.9Z"
-        fill={INK}
-      />
-    </svg>
-  );
-}
-
 export function GoatCashBanner() {
   const { track } = useAnalytics();
   const { t } = useTranslation();
@@ -132,10 +98,6 @@ export function GoatCashBanner() {
         @keyframes goat-cta-shimmer {
           0%   { background-position: -120% 0; }
           100% { background-position: 220% 0;  }
-        }
-        @keyframes goat-coin-spin {
-          0%, 70%, 100% { transform: rotateY(0deg); }
-          85%           { transform: rotateY(180deg); }
         }
         @keyframes goat-glow-pulse {
           0%, 100% { opacity: 0.55; transform: scale(1); }
@@ -209,34 +171,18 @@ export function GoatCashBanner() {
             handleBannerClick();
           }
         }}>
-        {/* Left — badges + wordmark + tagline */}
+        {/* Left — badge + wordmark + tagline */}
         <div className="flex min-w-0 flex-col gap-1.5">
-          <div className="flex items-center gap-1.5">
-            <span
-              className="inline-flex w-fit items-center gap-1 rounded-full border px-2 py-[2px] font-bold text-[10px] uppercase tracking-wide"
-              style={{
-                backgroundColor: AMBER,
-                borderColor: INK,
-                color: INK,
-                animation: "goat-badge-pop 2.4s ease-in-out infinite",
-              }}>
-              {t("GOAT_CASH_BANNER_LABEL")}
-            </span>
-
-            {/* Reward highlight — makes the P2P earn pop */}
-            <span
-              className="inline-flex w-fit items-center gap-1 rounded-full border bg-white/70 py-[2px] pr-2 pl-[3px] font-bold text-[10px] tracking-wide backdrop-blur-sm"
-              style={{ borderColor: INK, color: INDIGO }}>
-              <P2PCoin
-                className="size-3.5"
-                style={{
-                  animation: "goat-coin-spin 4s ease-in-out infinite",
-                  transformStyle: "preserve-3d",
-                }}
-              />
-              {t("GOAT_CASH_BANNER_REWARD")}
-            </span>
-          </div>
+          <span
+            className="inline-flex w-fit items-center gap-1 rounded-full border px-2 py-[2px] font-bold text-[10px] uppercase tracking-wide"
+            style={{
+              backgroundColor: AMBER,
+              borderColor: INK,
+              color: INK,
+              animation: "goat-badge-pop 2.4s ease-in-out infinite",
+            }}>
+            {t("GOAT_CASH_BANNER_LABEL")}
+          </span>
 
           <h3
             className="bg-clip-text font-extrabold text-transparent text-xl leading-none tracking-tight"
