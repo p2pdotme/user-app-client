@@ -153,11 +153,10 @@ export const id = {
     BROWSE_HELP_CENTER: "Jelajahi Pusat Bantuan",
     BROWSE_HELP_CENTER_DESCRIPTION:
       "Temukan jawaban, panduan, dan dukungan untuk semua pertanyaan Anda di satu tempat.",
-    BUDDY_CLUB_BANNER_CTA: "Sapa",
-    BUDDY_CLUB_BANNER_SUBTITLE:
-      "Telepon, video, atau chat. AI menerjemahkan langsung, dua arah.",
-    BUDDY_CLUB_BANNER_TITLE: "Sapa",
-    BUDDY_CLUB_BANNER_TITLE_ACCENT: "seluruh dunia.",
+    BUDDY_CLUB_BANNER_CTA: "Mulai cuan",
+    BUDDY_CLUB_BANNER_SUBTITLE: "Dapat koin tiap menit, cair di P2P.me.",
+    BUDDY_CLUB_BANNER_TITLE: "Dibayar untuk ngobrol",
+    BUDDY_CLUB_BANNER_TITLE_END: "dengan seluruh dunia.",
     BURNER_ACCOUNT_DESCRIPTION:
       "Gunakan rekening bank terpisah khusus untuk transaksi kripto Anda. Cara ini menjaga rekening utama tetap aman dan memudahkan pelacakan transaksi. Simpan saldo kecil saja di dalamnya.",
     BURNER_ACCOUNT_EXTRA_SECURITY: "Rekening Bank Alternatif = Keamanan Ekstra",
