@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { Coins } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import aiko from "@/assets/images/buddy-club/aiko.svg";
 import diego from "@/assets/images/buddy-club/diego.svg";
@@ -94,11 +94,12 @@ export function BuddyClubBanner() {
           <h3
             className="mt-1.5 font-black text-[clamp(15px,4.6vw,19px)] leading-[1.08] tracking-[-0.02em]"
             style={{ color: INK }}>
-            <span className="block truncate">
+            {/* The earning leads, in orange */}
+            <span className="block truncate" style={{ color: ORANGE }}>
               {t("BUDDY_CLUB_BANNER_TITLE")}
             </span>
-            <span className="block truncate" style={{ color: ORANGE }}>
-              {t("BUDDY_CLUB_BANNER_TITLE_ACCENT")}
+            <span className="block truncate">
+              {t("BUDDY_CLUB_BANNER_TITLE_END")}
             </span>
           </h3>
           <div className="mt-2 flex items-center gap-2">
@@ -157,7 +158,7 @@ export function BuddyClubBanner() {
           <span
             className="flex items-center gap-1 rounded-full py-1 pr-2.5 pl-2 font-bold text-[10px] shadow-[0_0_12px_rgba(255,91,46,0.45)] transition-transform duration-300 group-active:scale-95"
             style={{ backgroundColor: ORANGE, color: ORANGE_INK }}>
-            <MessageCircle className="size-3" aria-hidden />
+            <Coins className="size-3" aria-hidden />
             {t("BUDDY_CLUB_BANNER_CTA")}
           </span>
         </div>

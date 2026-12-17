@@ -152,11 +152,10 @@ export const en = {
     BROWSE_HELP_CENTER: "Browse Help Center",
     BROWSE_HELP_CENTER_DESCRIPTION:
       "Find answers, guides, and support for all your questions in one place.",
-    BUDDY_CLUB_BANNER_CTA: "Say hi",
-    BUDDY_CLUB_BANNER_SUBTITLE:
-      "Call, video or chat. AI translates live, both ways.",
-    BUDDY_CLUB_BANNER_TITLE: "Say hi to",
-    BUDDY_CLUB_BANNER_TITLE_ACCENT: "the whole world.",
+    BUDDY_CLUB_BANNER_CTA: "Start earning",
+    BUDDY_CLUB_BANNER_SUBTITLE: "Earn every minute. Cash out on P2P.me.",
+    BUDDY_CLUB_BANNER_TITLE: "Get paid to talk",
+    BUDDY_CLUB_BANNER_TITLE_END: "to people worldwide.",
     BURNER_ACCOUNT_DESCRIPTION:
       "Use a separate bank account just for your crypto trades. This keeps your main bank account safe and makes it easier to track your transactions. Only keep small amounts in it.",
     BURNER_ACCOUNT_EXTRA_SECURITY: "Alternative Bank Account = Extra Security",
