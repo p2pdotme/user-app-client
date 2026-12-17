@@ -860,7 +860,6 @@ export const en = {
     GOAT_CASH_BANNER_DESCRIPTION:
       "Earn 10 P2P tokens every week using Scan & Pay on GOAT.CASH.",
     GOAT_CASH_BANNER_LABEL: "New",
-    GOAT_CASH_BANNER_REWARD: "+10 P2P / week",
     GOAT_CASH_BANNER_TITLE: "GOAT.CASH",
     GO_BACK: "Go back",
     GO_HOME: "Go home",
