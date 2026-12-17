@@ -153,11 +153,10 @@ export const es = {
     BROWSE_HELP_CENTER: "Ir al Centro de ayuda",
     BROWSE_HELP_CENTER_DESCRIPTION:
       "Encuentra respuestas, guías y soporte para todas tus preguntas en un solo lugar.",
-    BUDDY_CLUB_BANNER_CTA: "Di hola",
-    BUDDY_CLUB_BANNER_SUBTITLE:
-      "Llamada, video o chat. La IA traduce en vivo, en ambos sentidos.",
-    BUDDY_CLUB_BANNER_TITLE: "Dile hola a",
-    BUDDY_CLUB_BANNER_TITLE_ACCENT: "todo el mundo.",
+    BUDDY_CLUB_BANNER_CTA: "Empieza a ganar",
+    BUDDY_CLUB_BANNER_SUBTITLE: "Gana por minuto. Cobra en P2P.me.",
+    BUDDY_CLUB_BANNER_TITLE: "Gana hablando",
+    BUDDY_CLUB_BANNER_TITLE_END: "con todo el mundo.",
     BURNER_ACCOUNT_DESCRIPTION:
       "Usa una cuenta bancaria separada solo para tus operaciones con cripto. Así proteges tu cuenta principal y es más fácil seguir tus movimientos. Mantén solo montos pequeños en ella.",
     BURNER_ACCOUNT_EXTRA_SECURITY:
