@@ -191,7 +191,7 @@ export const pt = {
       "Não conseguimos carregar os dados de pagamento",
     BUY_UX_EXCHANGE_RATE: "1 USDC ≈ {{rate}}",
     BUY_UX_FRAUD_REJECTED_NEXT_STEP:
-      "Concluir mais verificações pode remover essa restrição. Se você acha que é um erro, fale com a Ajuda.",
+      "Concluir mais verificações pode remover essa restrição. A restrição da sua conta é revisada automaticamente. Você ainda pode continuar usando os demais recursos da plataforma.",
     BUY_UX_FRAUD_REJECTED_TITLE: "Não é possível criar este pedido agora",
     BUY_UX_GET_HELP: "Pedir ajuda",
     BUY_UX_HOW_TO_PAY: "Como pagar",
