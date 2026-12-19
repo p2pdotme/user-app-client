@@ -837,7 +837,7 @@ export const hi = {
     GIVEN: "दिया गया",
     GOAT_CASH_BANNER_CTA: "एक्सप्लोर करें",
     GOAT_CASH_BANNER_DESCRIPTION:
-      "GOAT.CASH पर Scan & Pay इस्तेमाल करके हर हफ्ते 10 P2P टोकन कमाएँ।",
+      "अपने लोकल QR पर USDC से भुगतान करें, एक GOAT की तरह।",
     GOAT_CASH_BANNER_LABEL: "नया",
     GOAT_CASH_BANNER_TITLE: "GOAT.CASH",
     GO_BACK: "वापस जाएं",
