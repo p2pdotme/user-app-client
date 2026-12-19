@@ -877,8 +877,7 @@ export const es = {
     GET_VERIFIED: "Verifícate",
     GIVEN: "Otorgadas",
     GOAT_CASH_BANNER_CTA: "Explorar",
-    GOAT_CASH_BANNER_DESCRIPTION:
-      "Gana 10 tokens P2P cada semana usando Escanear y Pagar en GOAT.CASH.",
+    GOAT_CASH_BANNER_DESCRIPTION: "Paga con USDC en tu QR local, como un GOAT.",
     GOAT_CASH_BANNER_LABEL: "Nuevo",
     GOAT_CASH_BANNER_TITLE: "GOAT.CASH",
     GO_BACK: "Volver",
