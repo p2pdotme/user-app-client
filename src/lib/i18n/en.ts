@@ -858,7 +858,7 @@ export const en = {
     GIVEN: "Given",
     GOAT_CASH_BANNER_CTA: "Explore",
     GOAT_CASH_BANNER_DESCRIPTION:
-      "Earn 10 P2P tokens every week using Scan & Pay on GOAT.CASH.",
+      "Pay with USDC at your local QR, like a GOAT.",
     GOAT_CASH_BANNER_LABEL: "New",
     GOAT_CASH_BANNER_TITLE: "GOAT.CASH",
     GO_BACK: "Go back",

@@ -878,7 +878,7 @@ export const id = {
     GIVEN: "Diberikan",
     GOAT_CASH_BANNER_CTA: "Jelajahi",
     GOAT_CASH_BANNER_DESCRIPTION:
-      "Dapatkan 10 token P2P setiap minggu dengan Scan & Pay di GOAT.CASH.",
+      "Bayar dengan USDC di QR lokalmu, layaknya GOAT.",
     GOAT_CASH_BANNER_LABEL: "Baru",
     GOAT_CASH_BANNER_TITLE: "GOAT.CASH",
     GO_BACK: "Kembali",
