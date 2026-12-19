@@ -187,7 +187,7 @@ export const id = {
     BUY_UX_DECRYPT_FAILED_TITLE: "Kami tidak dapat memuat detail pembayaran",
     BUY_UX_EXCHANGE_RATE: "1 USDC ≈ {{rate}}",
     BUY_UX_FRAUD_REJECTED_NEXT_STEP:
-      "Menyelesaikan lebih banyak verifikasi dapat mencabut pembatasan ini. Jika menurut Anda ini keliru, hubungi Bantuan.",
+      "Menyelesaikan lebih banyak verifikasi dapat mencabut pembatasan ini. Pembatasan akun Anda ditinjau secara otomatis. Anda tetap dapat menggunakan fitur lain di platform ini.",
     BUY_UX_FRAUD_REJECTED_TITLE: "Kami belum bisa membuat pesanan ini sekarang",
     BUY_UX_GET_HELP: "Minta bantuan",
     BUY_UX_HOW_TO_PAY: "Cara membayar",

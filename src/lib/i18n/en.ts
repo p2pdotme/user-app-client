@@ -185,7 +185,7 @@ export const en = {
     BUY_UX_DECRYPT_FAILED_TITLE: "We couldn't load the payment details",
     BUY_UX_EXCHANGE_RATE: "1 USDC ≈ {{rate}}",
     BUY_UX_FRAUD_REJECTED_NEXT_STEP:
-      "Completing more verifications can lift this restriction. If you think this is a mistake, contact Help.",
+      "Completing more verifications can lift this restriction. Your account restriction is reviewed automatically. You can still continue using the remaining features of the platform.",
     BUY_UX_FRAUD_REJECTED_TITLE: "We can't place this order right now",
     BUY_UX_GET_HELP: "Get help",
     BUY_UX_HOW_TO_PAY: "How to pay",
