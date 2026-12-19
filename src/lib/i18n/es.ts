@@ -190,7 +190,7 @@ export const es = {
     BUY_UX_DECRYPT_FAILED_TITLE: "No pudimos cargar los datos de pago",
     BUY_UX_EXCHANGE_RATE: "1 USDC ≈ {{rate}}",
     BUY_UX_FRAUD_REJECTED_NEXT_STEP:
-      "Completar más verificaciones puede levantar esta restricción. Si crees que es un error, contacta a Ayuda.",
+      "Completar más verificaciones puede levantar esta restricción. La restricción de tu cuenta se revisa automáticamente. Puedes seguir usando las demás funciones de la plataforma.",
     BUY_UX_FRAUD_REJECTED_TITLE:
       "No podemos realizar este pedido en este momento",
     BUY_UX_GET_HELP: "Obtener ayuda",
