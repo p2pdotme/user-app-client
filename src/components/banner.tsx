@@ -128,29 +128,29 @@ export function Banner() {
         className="w-full"
         opts={{ loop: true }}>
         <CarouselContent>
-          {/* Buddy Club Banner — first slide for everyone */}
+          {/* Himora Banner — first slide for everyone */}
+          <CarouselItem>
+            <HimoraBanner />
+          </CarouselItem>
+
+          {/* Buddy Club Banner — second slide for everyone */}
           <CarouselItem>
             <BuddyClubBanner />
           </CarouselItem>
 
-          {/* Panda.fun Banner — second slide for everyone */}
+          {/* Panda.fun Banner — third slide for everyone */}
           <CarouselItem>
             <PandaBanner />
           </CarouselItem>
 
-          {/* Leaked.news Banner — third slide for everyone */}
+          {/* Leaked.news Banner — fourth slide for everyone */}
           <CarouselItem>
             <LeakedNewsBanner />
           </CarouselItem>
 
-          {/* Proxyist Banner — fourth slide for everyone */}
+          {/* Proxyist Banner — fifth slide for everyone */}
           <CarouselItem>
             <ProxyistBanner />
-          </CarouselItem>
-
-          {/* Himora Banner — fifth slide for everyone */}
-          <CarouselItem>
-            <HimoraBanner />
           </CarouselItem>
 
           {/* PrizeRail Draws Banner — sixth slide, every market except Venezuela */}
