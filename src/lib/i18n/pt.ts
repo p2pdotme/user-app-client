@@ -291,9 +291,10 @@ export const pt = {
     CLEAR: "Limpar",
     CLOSE: "Fechar",
     COINSME_BANNER_ALT: "coins.me",
-    COINSME_BANNER_BITCOIN_SIPS: "Aportes recorrentes em Bitcoin.",
-    COINSME_BANNER_BUY_GOLD_STOCKS: "Compre ouro e ações.",
-    COINSME_BANNER_SAME_WALLET: "Mesma carteira,",
+    COINSME_BANNER_CTA: "Começar desafio",
+    COINSME_BANNER_DESCRIPTION:
+      "Quatro semanas. Quatro estrelas. Vire Capitão!",
+    COINSME_BANNER_TITLE: "Comece a poupar neste Ano Novo",
     COINSME_DRAWER_TITLE: "Faça mais com o coins.me",
     COMPLETED: "Concluídas",
     COMPLETED_AT: "Concluído em",
@@ -1643,10 +1644,6 @@ export const pt = {
       "Fortaleça a rede, ganhe passivamente",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "Forneça liquidez no P2P.me e ganhe até 1,5% por transação. Clique aqui para saber mais.",
-    PRIZERAIL_BANNER_CTA: "Ver sorteios",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "Cada pedido de COMPRA ou VENDA coloca você no sorteio.",
-    PRIZERAIL_BANNER_TITLE: "Ganhe até {{amount}}",
     PRIZERAIL_CURRENT_DRAW: "Próximo sorteio",
     PRIZERAIL_CURRENT_DRAW_WINNERS:
       "{{winners}} vencedores no próximo sorteio!",

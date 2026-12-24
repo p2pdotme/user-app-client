@@ -50,8 +50,6 @@ import { WithdrawDirect } from "./icons/withdraw-direct";
 // iOS now requires installing the Reclaim Verifier app (App Clip removed).
 const IOS_RECLAIM_VERIFIER = createAssetUrl("images/ios-reclaim-verifier.png");
 // IMAGES (CDN except TSX components)
-const COINSME_BANNER_LIGHT = createAssetUrl("images/coinsme-banner-dark.svg");
-const COINSME_BANNER_DARK = createAssetUrl("images/coinsme-banner-light.svg");
 const INSTANT_APP_CLICK_HERE = createAssetUrl(
   "images/instant-app-click-here-latest.png",
 );
@@ -93,8 +91,6 @@ const ASSETS = {
     GoPay,
   },
   IMAGES: {
-    COINSME_BANNER_LIGHT,
-    COINSME_BANNER_DARK,
     MASCOT_404,
     MASCOT_MAINTENANCE,
     USDCFiatOverlapped,
@@ -130,8 +126,6 @@ export const CDN_ASSET_URLS = [
   FAILED,
   // Icons (non-TSX)
   // Images
-  COINSME_BANNER_LIGHT,
-  COINSME_BANNER_DARK,
   MASCOT_404,
   MASCOT_MAINTENANCE,
   INSTANT_APP_CLICK_HERE,

@@ -11,12 +11,7 @@ import {
 import { usePWA, useSettings } from "@/contexts";
 import { useAnalytics } from "@/hooks";
 import { EVENTS } from "@/lib/analytics";
-import { CURRENCY, type CurrencyType } from "@/lib/constants";
-import {
-  getDrawEntryPercent,
-  getPrizerailCampaignSlug,
-  getPrizerailUserApiUrl,
-} from "@/lib/prizerail";
+import { CURRENCY } from "@/lib/constants";
 import { cn, isIOS } from "@/lib/utils";
 import { BenefitsBanner } from "@/pages/help/components/benefits-banner";
 import { BuddyClubBanner } from "@/pages/help/components/buddy-club-banner";
@@ -28,7 +23,6 @@ import { LeakedNewsBanner } from "@/pages/help/components/leaked-news-banner";
 import { P2PSwapBanner } from "@/pages/help/components/p2p-swap-banner";
 import { PandaBanner } from "@/pages/help/components/panda-banner";
 import { PerpsBanner } from "@/pages/help/components/perps-banner";
-import { PrizerailBanner } from "@/pages/help/components/prizerail-banner";
 import { ProxyistBanner } from "@/pages/help/components/proxyist-banner";
 import { RedAtmBanner } from "@/pages/help/components/redatm-banner";
 import { UnfreezeBanner } from "@/pages/help/components/unfreeze-banner";
@@ -49,13 +43,6 @@ export function Banner() {
   const isBRL = currency.currency === CURRENCY.BRL;
   // Latam users see the merchant banner first
   const showMerchantBannerFirst = isARS || isBRL;
-  // The draw slide shows wherever the programme is on, the market earns
-  // entries (Venezuela is excluded) and the in-app draws page it opens is
-  // backed by the user API.
-  const showPrizerailBanner =
-    !!getPrizerailCampaignSlug() &&
-    !!getPrizerailUserApiUrl() &&
-    getDrawEntryPercent(currency.currency as CurrencyType) > 0;
 
   // Check if app is already installed (running in standalone mode)
   const isInstalled = window.matchMedia("(display-mode: standalone)").matches;
@@ -152,13 +139,6 @@ export function Banner() {
           <CarouselItem>
             <ProxyistBanner />
           </CarouselItem>
-
-          {/* PrizeRail Draws Banner — sixth slide, every market except Venezuela */}
-          {showPrizerailBanner && (
-            <CarouselItem>
-              <PrizerailBanner />
-            </CarouselItem>
-          )}
 
           {/* Join Merchant Banner — first slide for ARS/BRL users */}
           {showMerchantBannerFirst && (
