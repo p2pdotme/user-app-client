@@ -291,9 +291,10 @@ export const pt = {
     CLEAR: "Limpar",
     CLOSE: "Fechar",
     COINSME_BANNER_ALT: "coins.me",
-    COINSME_BANNER_BITCOIN_SIPS: "Aportes recorrentes em Bitcoin.",
-    COINSME_BANNER_BUY_GOLD_STOCKS: "Compre ouro e ações.",
-    COINSME_BANNER_SAME_WALLET: "Mesma carteira,",
+    COINSME_BANNER_CTA: "Começar desafio",
+    COINSME_BANNER_DESCRIPTION:
+      "Quatro semanas. Quatro estrelas. Vire Capitão!",
+    COINSME_BANNER_TITLE: "Comece a poupar neste Ano Novo",
     COINSME_DRAWER_TITLE: "Faça mais com o coins.me",
     COMPLETED: "Concluídas",
     COMPLETED_AT: "Concluído em",
