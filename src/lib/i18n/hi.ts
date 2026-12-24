@@ -1559,10 +1559,6 @@ export const hi = {
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY: "नेटवर्क को ताकत दें, घर बैठे कमाएं",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "P2P.me पर लिक्विडिटी दें और हर ट्रांजैक्शन पर 1.5% तक कमाएं। ज़्यादा जानने के लिए यहाँ क्लिक करें।",
-    PRIZERAIL_BANNER_CTA: "ड्रॉ देखें",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "हर खरीद या बिक्री ऑर्डर पर आप इनामी ड्रॉ में शामिल हो जाते हैं।",
-    PRIZERAIL_BANNER_TITLE: "{{amount}} तक जीतें",
     PRIZERAIL_CURRENT_DRAW: "अगला इनामी ड्रॉ",
     PRIZERAIL_CURRENT_DRAW_WINNERS: "अगले ड्रॉ में {{winners}} विजेता!",
     PRIZERAIL_DRAW: "ड्रॉ",

@@ -1643,10 +1643,6 @@ export const pt = {
       "Fortaleça a rede, ganhe passivamente",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "Forneça liquidez no P2P.me e ganhe até 1,5% por transação. Clique aqui para saber mais.",
-    PRIZERAIL_BANNER_CTA: "Ver sorteios",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "Cada pedido de COMPRA ou VENDA coloca você no sorteio.",
-    PRIZERAIL_BANNER_TITLE: "Ganhe até {{amount}}",
     PRIZERAIL_CURRENT_DRAW: "Próximo sorteio",
     PRIZERAIL_CURRENT_DRAW_WINNERS:
       "{{winners}} vencedores no próximo sorteio!",

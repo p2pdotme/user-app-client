@@ -1598,10 +1598,6 @@ export const en = {
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY: "Power the network, earn passively",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "Provide liquidity on P2P.me and get up to 1.5% per transaction. Click here to learn more.",
-    PRIZERAIL_BANNER_CTA: "View draws",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "Every BUY or SELL order enters you in the prize draw.",
-    PRIZERAIL_BANNER_TITLE: "Win up to {{amount}}",
     PRIZERAIL_CURRENT_DRAW: "Next prize draw",
     PRIZERAIL_CURRENT_DRAW_WINNERS: "{{winners}} Winners in the Next Draw!",
     PRIZERAIL_DRAW: "Draw",

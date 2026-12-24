@@ -1633,10 +1633,6 @@ export const id = {
       "Dukung jaringan, dapatkan penghasilan pasif",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "Sediakan likuiditas di P2P.me dan dapatkan hingga 1,5% per transaksi. Klik di sini untuk info selengkapnya.",
-    PRIZERAIL_BANNER_CTA: "Lihat undian",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "Setiap pesanan BELI atau JUAL membuat Anda ikut undian hadiah.",
-    PRIZERAIL_BANNER_TITLE: "Menangkan hingga {{amount}}",
     PRIZERAIL_CURRENT_DRAW: "Undian hadiah berikutnya",
     PRIZERAIL_CURRENT_DRAW_WINNERS:
       "{{winners}} Pemenang di Undian Berikutnya!",
