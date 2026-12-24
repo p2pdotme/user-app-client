@@ -286,9 +286,9 @@ export const id = {
     CLEAR: "Hapus",
     CLOSE: "Tutup",
     COINSME_BANNER_ALT: "coins.me",
-    COINSME_BANNER_BITCOIN_SIPS: "SIP Bitcoin.",
-    COINSME_BANNER_BUY_GOLD_STOCKS: "Beli Emas & Saham.",
-    COINSME_BANNER_SAME_WALLET: "Dompet yang Sama",
+    COINSME_BANNER_CTA: "Mulai tantangan",
+    COINSME_BANNER_DESCRIPTION: "Empat minggu. Empat bintang. Jadi Kapten!",
+    COINSME_BANNER_TITLE: "Mulai menabung di Tahun Baru ini",
     COINSME_DRAWER_TITLE: "Lebih banyak fitur di coins.me",
     COMPLETED: "Selesai",
     COMPLETED_AT: "Selesai pada",
@@ -1633,10 +1633,6 @@ export const id = {
       "Dukung jaringan, dapatkan penghasilan pasif",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "Sediakan likuiditas di P2P.me dan dapatkan hingga 1,5% per transaksi. Klik di sini untuk info selengkapnya.",
-    PRIZERAIL_BANNER_CTA: "Lihat undian",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "Setiap pesanan BELI atau JUAL membuat Anda ikut undian hadiah.",
-    PRIZERAIL_BANNER_TITLE: "Menangkan hingga {{amount}}",
     PRIZERAIL_CURRENT_DRAW: "Undian hadiah berikutnya",
     PRIZERAIL_CURRENT_DRAW_WINNERS:
       "{{winners}} Pemenang di Undian Berikutnya!",

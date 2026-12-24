@@ -278,9 +278,9 @@ export const hi = {
     CLEAR: "साफ करें",
     CLOSE: "बंद करें",
     COINSME_BANNER_ALT: "coins.me",
-    COINSME_BANNER_BITCOIN_SIPS: "बिटकॉइन SIP।",
-    COINSME_BANNER_BUY_GOLD_STOCKS: "सोना और स्टॉक्स खरीदें।",
-    COINSME_BANNER_SAME_WALLET: "वही वॉलेट",
+    COINSME_BANNER_CTA: "चुनौती शुरू करें",
+    COINSME_BANNER_DESCRIPTION: "चार हफ़्ते। चार सितारे। कैप्टन बनें।",
+    COINSME_BANNER_TITLE: "इस नए साल से बचत शुरू करें",
     COINSME_DRAWER_TITLE: "coins.me के साथ करें और भी बहुत कुछ",
     COMPLETED: "पूरा हुआ",
     COMPLETED_AT: "पूरा होने का समय",
@@ -1559,10 +1559,6 @@ export const hi = {
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY: "नेटवर्क को ताकत दें, घर बैठे कमाएं",
     POWER_THE_NETWORK_COMMA_EARN_PASSIVELY_DESCRIPTION:
       "P2P.me पर लिक्विडिटी दें और हर ट्रांजैक्शन पर 1.5% तक कमाएं। ज़्यादा जानने के लिए यहाँ क्लिक करें।",
-    PRIZERAIL_BANNER_CTA: "ड्रॉ देखें",
-    PRIZERAIL_BANNER_DESCRIPTION:
-      "हर खरीद या बिक्री ऑर्डर पर आप इनामी ड्रॉ में शामिल हो जाते हैं।",
-    PRIZERAIL_BANNER_TITLE: "{{amount}} तक जीतें",
     PRIZERAIL_CURRENT_DRAW: "अगला इनामी ड्रॉ",
     PRIZERAIL_CURRENT_DRAW_WINNERS: "अगले ड्रॉ में {{winners}} विजेता!",
     PRIZERAIL_DRAW: "ड्रॉ",
