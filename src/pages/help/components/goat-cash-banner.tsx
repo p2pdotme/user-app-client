@@ -67,7 +67,14 @@ function GoatFace(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export function GoatCashBanner() {
+interface GoatCashBannerProps {
+  /** Screen the banner is on, to tell its taps apart in analytics. */
+  location?: "homescreen" | "pay_completed";
+}
+
+export function GoatCashBanner({
+  location = "homescreen",
+}: GoatCashBannerProps) {
   const { track } = useAnalytics();
   const { t } = useTranslation();
 
@@ -75,7 +82,7 @@ export function GoatCashBanner() {
     track(EVENTS.FEATURE, {
       status: "banner_clicked",
       bannerName: "goat_cash",
-      location: "homescreen",
+      location,
     });
     window.open(GOAT_CASH_URL, "_blank", "noopener,noreferrer");
   };
