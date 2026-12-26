@@ -1,5 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { renderWithProviders } from "@tests/helpers/render";
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PrizeDraw } from "@/pages/prize-draw";
 
@@ -9,6 +10,12 @@ const settingsState = { currency: { currency: "NGN" } };
 vi.mock("@/contexts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/contexts")>()),
   useSettings: () => ({ settings: settingsState }),
+}));
+
+// The Panda.fun banner takes one component from this barrel, which also
+// reaches the PWA virtual module and the wallet.
+vi.mock("@/components", () => ({
+  BannerItem: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
 // What the winner-link hook answers, and whether it was switched on.
@@ -132,6 +139,45 @@ describe("PrizeDraw page", () => {
     expect(
       screen.getByRole("link", { name: /replay every draw/i }),
     ).toHaveAttribute("href", "https://www.prizerail.com/campaigns/p2p-ramp");
+  });
+
+  describe("Panda.fun banner", () => {
+    const enable = () => {
+      vi.stubEnv("VITE_PRIZERAIL_CAMPAIGN_SLUG", "p2p-ramp");
+      vi.stubEnv("VITE_PRIZERAIL_USER_API_URL", "http://localhost:8080");
+    };
+
+    it("sits above the rules card", () => {
+      enable();
+      renderWithProviders(<PrizeDraw />);
+      const banner = screen.getByRole("button", { name: /let's play/i });
+      const rules = screen.getByRole("button", {
+        name: /how the prize draw works/i,
+      });
+      expect(
+        banner.compareDocumentPosition(rules) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("is hidden for India", () => {
+      enable();
+      settingsState.currency = { currency: "INR" };
+      renderWithProviders(<PrizeDraw />);
+      expect(screen.getByText(/your past draws/i)).toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: /let's play/i }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("is hidden where the draw is unavailable", () => {
+      enable();
+      settingsState.currency = { currency: "VEN" };
+      renderWithProviders(<PrizeDraw />);
+      expect(
+        screen.queryByRole("button", { name: /let's play/i }),
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe("winner publicity", () => {

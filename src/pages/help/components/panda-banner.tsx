@@ -150,7 +150,12 @@ function PoppingWords({ text }: { text: string }) {
   );
 }
 
-export function PandaBanner() {
+interface PandaBannerProps {
+  /** Screen the banner is on, to tell its taps apart in analytics. */
+  location?: "homescreen" | "prize_draw";
+}
+
+export function PandaBanner({ location = "homescreen" }: PandaBannerProps) {
   const { track } = useAnalytics();
   const { t, i18n } = useTranslation();
   // Hindi: no negative tracking or capitals (Panda.fun BRAND.md)
@@ -160,7 +165,7 @@ export function PandaBanner() {
     track(EVENTS.FEATURE, {
       status: "banner_clicked",
       bannerName: "panda_fun",
-      location: "homescreen",
+      location,
     });
     window.open(PANDA_URL, "_blank", "noopener,noreferrer");
   };
