@@ -82,7 +82,12 @@ function PitchArt() {
   );
 }
 
-export function CoinsMeBanner() {
+interface CoinsMeBannerProps {
+  /** Screen the banner is on, to tell its taps apart in analytics. */
+  location?: "homescreen" | "buy_completed" | "sell_completed";
+}
+
+export function CoinsMeBanner({ location = "homescreen" }: CoinsMeBannerProps) {
   const { track } = useAnalytics();
   const { t, i18n } = useTranslation();
   // Tight letter spacing breaks up Devanagari
@@ -94,7 +99,7 @@ export function CoinsMeBanner() {
       bannerName: "coinsme_swap",
       // Campaign on show, to tell its taps from the earlier banner's
       variant: "new_year_challenge",
-      location: "help_section",
+      location,
     });
     window.open(CHALLENGE_URL, "_blank", "noopener,noreferrer");
   };

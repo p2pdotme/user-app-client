@@ -28,6 +28,7 @@ import {
   formatFiatAmount,
   getPaymentAddressFromOrderDetails,
 } from "@/lib/utils";
+import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
 import { HelpDrawer } from "../help-drawer";
 
 export function SellCompleted({ order }: { order: Order }) {
@@ -198,6 +199,13 @@ export function SellCompleted({ order }: { order: Order }) {
           currency={order.currency}
           usdcAmount={order.amount}
         />
+
+        {/* Savings challenge, below the "didn't receive it" help so it never
+            gets in its way. shrink-0: the banner clips its art, so this
+            scrolling column would squash it. */}
+        <section className="w-full shrink-0">
+          <CoinsMeBanner location="sell_completed" />
+        </section>
 
         {/* Tip Card */}
         <TipMerchantCard orderId={Number(order.id)} />

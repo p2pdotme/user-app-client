@@ -16,6 +16,7 @@ import {
   getPrizerailCampaignUrl,
   getPrizerailUserApiUrl,
 } from "@/lib/prizerail";
+import { PandaBanner } from "@/pages/help/components/panda-banner";
 import { CurrentDrawCard } from "./current-draw-card";
 import { DrawHistory } from "./draw-history";
 import { PublicityCards } from "./publicity-card";
@@ -87,6 +88,12 @@ export function PrizeDraw() {
                 />
               </>
             )}
+
+            {/* shrink-0: the banner clips its art, so this scrolling column
+                would squash it. */}
+            <section className="w-full shrink-0">
+              <PandaBanner location="prize_draw" />
+            </section>
 
             <button
               type="button"
