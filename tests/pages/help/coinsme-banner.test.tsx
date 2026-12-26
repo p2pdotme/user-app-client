@@ -44,6 +44,20 @@ describe("CoinsMeBanner", () => {
       expect.objectContaining({
         bannerName: "coinsme_swap",
         variant: "new_year_challenge",
+        location: "homescreen",
+      }),
+    );
+  });
+
+  it("tracks the screen it is shown on", async () => {
+    vi.spyOn(window, "open").mockReturnValue(null);
+    render(<CoinsMeBanner location="buy_completed" />);
+    await userEvent.setup().click(screen.getByRole("button"));
+    expect(track).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        bannerName: "coinsme_swap",
+        location: "buy_completed",
       }),
     );
   });

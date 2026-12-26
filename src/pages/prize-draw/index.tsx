@@ -9,13 +9,14 @@ import { useSettings } from "@/contexts";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { usePrizerailCampaignDetails } from "@/hooks/use-prizerail-campaign";
 import { usePrizerailUserSummary } from "@/hooks/use-prizerail-user";
-import type { CurrencyType } from "@/lib/constants";
+import { CURRENCY, type CurrencyType } from "@/lib/constants";
 import {
   getDrawEntryPercent,
   getPrizerailCampaignSlug,
   getPrizerailCampaignUrl,
   getPrizerailUserApiUrl,
 } from "@/lib/prizerail";
+import { PandaBanner } from "@/pages/help/components/panda-banner";
 import { CurrentDrawCard } from "./current-draw-card";
 import { DrawHistory } from "./draw-history";
 import { PublicityCards } from "./publicity-card";
@@ -37,6 +38,8 @@ export function PrizeDraw() {
   } = useSettings();
   const percentage = getDrawEntryPercent(currency.currency as CurrencyType);
   const enabled = !!slug && !!getPrizerailUserApiUrl() && percentage > 0;
+  // India's online gaming law bans real-money games
+  const showPanda = currency.currency !== CURRENCY.INR;
   const summary = usePrizerailUserSummary();
   const [rulesOpen, setRulesOpen] = useState(false);
 
@@ -86,6 +89,14 @@ export function PrizeDraw() {
                   isLoading={summary.isLoading}
                 />
               </>
+            )}
+
+            {/* shrink-0: the banner clips its art, so this scrolling column
+                would squash it. */}
+            {showPanda && (
+              <section className="w-full shrink-0">
+                <PandaBanner location="prize_draw" />
+              </section>
             )}
 
             <button

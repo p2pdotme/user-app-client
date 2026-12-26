@@ -26,6 +26,7 @@ import { useReceiptShare } from "@/hooks/use-receipt-share";
 import { EVENTS } from "@/lib/analytics";
 import { INTERNAL_HREFS } from "@/lib/constants";
 import { formatFiatAmount, truncateAddress } from "@/lib/utils";
+import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
 
 export function BuyCompleted({ order }: { order: Order }) {
   const { t } = useTranslation();
@@ -183,6 +184,12 @@ export function BuyCompleted({ order }: { order: Order }) {
           currency={order.currency}
           usdcAmount={order.amount}
         />
+
+        {/* Savings challenge, for the USDC just bought. shrink-0: the banner
+            clips its art, so this scrolling column would squash it. */}
+        <section className="w-full shrink-0">
+          <CoinsMeBanner location="buy_completed" />
+        </section>
 
         {/* Tip Card */}
         <TipMerchantCard orderId={Number(order.id)} />
