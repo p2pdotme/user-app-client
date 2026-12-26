@@ -84,7 +84,7 @@ function PitchArt() {
 
 interface CoinsMeBannerProps {
   /** Screen the banner is on, to tell its taps apart in analytics. */
-  location?: "homescreen" | "buy_completed";
+  location?: "homescreen" | "buy_completed" | "sell_completed";
 }
 
 export function CoinsMeBanner({ location = "homescreen" }: CoinsMeBannerProps) {

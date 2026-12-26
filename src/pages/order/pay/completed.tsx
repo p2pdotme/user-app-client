@@ -30,6 +30,7 @@ import {
   formatFiatAmount,
   getPaymentAddressFromOrderDetails,
 } from "@/lib/utils";
+import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
 import { getPageFAQs } from "@/pages/help/constants";
 
 export function PayCompleted({ order }: { order: Order }) {
@@ -174,6 +175,12 @@ export function PayCompleted({ order }: { order: Order }) {
         {/* Completed in is shown below in details; animation removed */}
 
         <CashbackRewardCard orderId={Number(order.id)} />
+
+        {/* Another way to pay local QRs with USDC. shrink-0: the banner clips
+            its art, so this scrolling column would squash it. */}
+        <section className="w-full shrink-0">
+          <GoatCashBanner location="pay_completed" />
+        </section>
 
         {/* Tip Card */}
         <TipMerchantCard orderId={Number(order.id)} />
