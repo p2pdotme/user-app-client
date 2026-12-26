@@ -160,14 +160,13 @@ describe("PrizeDraw page", () => {
       ).toBeTruthy();
     });
 
-    it("is hidden for India", () => {
+    it("shows for India too", () => {
       enable();
       settingsState.currency = { currency: "INR" };
       renderWithProviders(<PrizeDraw />);
-      expect(screen.getByText(/your past draws/i)).toBeInTheDocument();
       expect(
-        screen.queryByRole("button", { name: /let's play/i }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("button", { name: /let's play/i }),
+      ).toBeInTheDocument();
     });
 
     it("is hidden where the draw is unavailable", () => {

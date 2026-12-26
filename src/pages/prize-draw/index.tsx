@@ -9,7 +9,7 @@ import { useSettings } from "@/contexts";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { usePrizerailCampaignDetails } from "@/hooks/use-prizerail-campaign";
 import { usePrizerailUserSummary } from "@/hooks/use-prizerail-user";
-import { CURRENCY, type CurrencyType } from "@/lib/constants";
+import type { CurrencyType } from "@/lib/constants";
 import {
   getDrawEntryPercent,
   getPrizerailCampaignSlug,
@@ -38,8 +38,6 @@ export function PrizeDraw() {
   } = useSettings();
   const percentage = getDrawEntryPercent(currency.currency as CurrencyType);
   const enabled = !!slug && !!getPrizerailUserApiUrl() && percentage > 0;
-  // India's online gaming law bans real-money games
-  const showPanda = currency.currency !== CURRENCY.INR;
   const summary = usePrizerailUserSummary();
   const [rulesOpen, setRulesOpen] = useState(false);
 
@@ -93,11 +91,9 @@ export function PrizeDraw() {
 
             {/* shrink-0: the banner clips its art, so this scrolling column
                 would squash it. */}
-            {showPanda && (
-              <section className="w-full shrink-0">
-                <PandaBanner location="prize_draw" />
-              </section>
-            )}
+            <section className="w-full shrink-0">
+              <PandaBanner location="prize_draw" />
+            </section>
 
             <button
               type="button"

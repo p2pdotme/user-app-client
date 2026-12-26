@@ -120,13 +120,10 @@ export function Banner() {
             <BuddyClubBanner />
           </CarouselItem>
 
-          {/* Panda.fun Banner — second slide, except in India, whose online
-              gaming law bans real-money games */}
-          {!isINR && (
-            <CarouselItem>
-              <PandaBanner />
-            </CarouselItem>
-          )}
+          {/* Panda.fun Banner — second slide for everyone */}
+          <CarouselItem>
+            <PandaBanner />
+          </CarouselItem>
 
           {/* Himora Banner — third slide for everyone */}
           <CarouselItem>

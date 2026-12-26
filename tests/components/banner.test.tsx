@@ -42,16 +42,9 @@ describe("home banner carousel", () => {
     settingsState.currency = { currency: "NGN" };
   });
 
-  it.each(["NGN", "BRL", "ARS"])("shows Panda.fun in %s", (code) => {
+  it.each(["INR", "NGN", "BRL", "ARS"])("shows Panda.fun in %s", (code) => {
     settingsState.currency = { currency: code };
     renderWithProviders(<Banner />);
     expect(screen.getByAltText("Panda.fun")).toBeInTheDocument();
-  });
-
-  it("hides Panda.fun for India and keeps the other slides", () => {
-    settingsState.currency = { currency: "INR" };
-    renderWithProviders(<Banner />);
-    expect(screen.queryByAltText("Panda.fun")).not.toBeInTheDocument();
-    expect(screen.getByAltText("coins.me")).toBeInTheDocument();
   });
 });
