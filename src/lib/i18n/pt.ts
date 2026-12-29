@@ -1843,10 +1843,10 @@ export const pt = {
     RECOVERY_HASH_COPIED: "Copiado",
     RECOVERY_HELP_CTA: "Recuperar tokens",
     RECOVERY_HELP_DESCRIPTION:
-      "Se você enviou USDC ou outros tokens para o seu endereço P2P.me em uma rede que não é a Base, pode recuperá-los por conta própria.",
+      "Se você enviou USDC ou outros tokens para o seu endereço P2P.me em uma rede que não é a Base, ou USDT na Base, pode recuperá-los por conta própria.",
     RECOVERY_HELP_TITLE: "Enviou fundos pela rede errada?",
     RECOVERY_INTRO:
-      "Enviou tokens para o seu endereço P2P.me em uma rede que não é a Base? Seu endereço é o mesmo em todas as redes EVM, então os fundos continuam sendo seus. Escolha a rede e envie-os daqui.",
+      "Enviou tokens para o seu endereço P2P.me em uma rede que não é a Base, ou USDT na Base? Seu endereço é o mesmo em todas as redes EVM, então os fundos continuam sendo seus. Escolha a rede e envie-os daqui.",
     RECOVERY_IRREVERSIBLE_NOTE:
       "Confirme que o destinatário pode receber {{symbol}} na {{network}}. Transferências não podem ser revertidas.",
     RECOVERY_NATIVE_FEE_HINT:

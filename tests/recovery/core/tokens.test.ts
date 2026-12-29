@@ -147,6 +147,16 @@ describe("fetchRecoveryTokens", () => {
     ]);
   });
 
+  it("lists USDT and no USDC on Base, whose USDC the app already shows", async () => {
+    const baseUsdt = RECOVERY_NETWORKS.base.extraTokens[0].address;
+    chain({ [baseUsdt.toLowerCase()]: { balance: 2_500_000n } });
+    const tokens = await fetchRecoveryTokens("base", SMART_ACCOUNT);
+    expect(tokens.map((t) => [t.symbol, t.formatted])).toEqual([
+      ["ETH", "0"],
+      ["USDT", "2.5"],
+    ]);
+  });
+
   it("formats USDC with the network's own decimals (BNB uses 18)", async () => {
     chain({
       [(RECOVERY_NETWORKS.bnb.usdcAddress as Address).toLowerCase()]: {

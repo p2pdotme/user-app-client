@@ -1,6 +1,6 @@
 /**
  * Token recovery: get back funds sent to the user's P2P.me smart account
- * address on a network other than Base.
+ * address on a network other than Base, or as USDT on Base.
  *
  * The smart account address is the same on every EVM network, so a deposit on
  * the wrong chain lands at an address the user controls but the app never
