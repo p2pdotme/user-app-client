@@ -7,7 +7,7 @@ interface RecoveryCardProps {
 
 /**
  * Entry to token recovery (/recovery): for funds sent to the user's P2P.me
- * address on a network other than Base.
+ * address on a network other than Base, or as USDT on Base.
  */
 export function RecoveryCard({ onClick }: RecoveryCardProps) {
   const { t } = useTranslation();

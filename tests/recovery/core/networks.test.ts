@@ -123,10 +123,18 @@ const EXPECTED: Record<
     decimals: 6,
     native: "ETH",
   },
+  // Added here: the app already shows and sends USDC on Base, so only USDT is
+  // listed for recovery
+  base: {
+    id: 8453,
+    usdc: null,
+    decimals: 6,
+    native: "ETH",
+  },
 };
 
 describe("network table", () => {
-  it("has the 17 expected networks", () => {
+  it("has the 18 expected networks", () => {
     expect(KEYS.sort()).toEqual(Object.keys(EXPECTED).sort());
   });
 
@@ -228,6 +236,14 @@ describe("network table", () => {
     expect(RECOVERY_NETWORKS.ink.extraTokens.map((t) => t.symbol)).toEqual([
       "USDC.e",
     ]);
+    expect(RECOVERY_NETWORKS.base.extraTokens).toEqual([
+      {
+        address: "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+        symbol: "USDT",
+        name: "Tether USD",
+        decimals: 6,
+      },
+    ]);
     expect(RECOVERY_NETWORKS.ethereum.extraTokens).toEqual([]);
     expect(RECOVERY_NETWORKS.soneium.extraTokens).toEqual([]);
   });
@@ -241,7 +257,7 @@ describe("network table", () => {
 
 describe("RECOVERY_NETWORK_LIST", () => {
   it("lists every network once, alphabetically by label", () => {
-    expect(RECOVERY_NETWORK_LIST).toHaveLength(17);
+    expect(RECOVERY_NETWORK_LIST).toHaveLength(18);
     const labels = RECOVERY_NETWORK_LIST.map((n) => n.label);
     expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b)));
   });
@@ -258,7 +274,7 @@ describe("isRecoveryNetworkKey", () => {
     expect(isRecoveryNetworkKey(key)).toBe(true);
   });
 
-  it.each([[""], ["Monad"], ["base"], [null], [undefined], [143], [{}]])(
+  it.each([[""], ["Monad"], ["Base"], [null], [undefined], [143], [{}]])(
     "rejects %j",
     (value) => {
       expect(isRecoveryNetworkKey(value)).toBe(false);

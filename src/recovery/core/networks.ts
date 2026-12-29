@@ -37,7 +37,8 @@ export type RecoveryNetworkKey =
   | "xlayer"
   | "arc"
   | "ink"
-  | "soneium";
+  | "soneium"
+  | "base";
 
 export type RecoveryTokenConfig = {
   address: Address;
@@ -59,7 +60,7 @@ export type RecoveryNetwork = {
   bundlerUrl: string | null;
   entryPoint: Address;
   factoryAddress: Address;
-  /** null on networks with no USDC; their stablecoins are in extraTokens. */
+  /** null where USDC is not listed; those networks' stablecoins are in extraTokens. */
   usdcAddress: Address | null;
   usdcDecimals: number;
   /** Tokens always listed for recovery alongside native and USDC. */
@@ -330,6 +331,26 @@ const NETWORK_SPECS: Record<RecoveryNetworkKey, NetworkSpec> = {
     hasBundler: false, // Pimlico does not support Soneium
     // Circle's bridged USDC standard; reports its symbol as USDC.e on-chain
     usdcAddress: "0xbA9986D2381edf1DA03B0B9c1f8b00dc4AacC369",
+  },
+  base: {
+    label: "Base",
+    id: 8453,
+    name: "Base",
+    native: ETHER,
+    rpc: "https://base-rpc.publicnode.com",
+    explorer: { name: "BaseScan", url: "https://basescan.org" },
+    hasBundler: true,
+    // The app's own network: USDC there is the user's normal balance, sent from
+    // Withdraw, so only USDT is listed here
+    usdcAddress: null,
+    extraTokens: [
+      {
+        address: "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+        symbol: "USDT",
+        name: "Tether USD",
+        decimals: 6,
+      },
+    ],
   },
 };
 
