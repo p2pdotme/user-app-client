@@ -1829,10 +1829,10 @@ export const id = {
     RECOVERY_HASH_COPIED: "Disalin",
     RECOVERY_HELP_CTA: "Pulihkan token",
     RECOVERY_HELP_DESCRIPTION:
-      "Jika Anda mengirim USDC atau token lain ke alamat P2P.me Anda di jaringan selain Base, Anda dapat mengambilnya kembali sendiri.",
+      "Jika Anda mengirim USDC atau token lain ke alamat P2P.me Anda di jaringan selain Base, atau USDT di Base, Anda dapat mengambilnya kembali sendiri.",
     RECOVERY_HELP_TITLE: "Mengirim dana di jaringan yang salah?",
     RECOVERY_INTRO:
-      "Mengirim token ke alamat P2P.me Anda di jaringan selain Base? Alamat Anda sama di semua jaringan EVM, jadi dana itu tetap milik Anda. Pilih jaringannya dan kirim dari sini.",
+      "Mengirim token ke alamat P2P.me Anda di jaringan selain Base, atau USDT di Base? Alamat Anda sama di semua jaringan EVM, jadi dana itu tetap milik Anda. Pilih jaringannya dan kirim dari sini.",
     RECOVERY_IRREVERSIBLE_NOTE:
       "Pastikan penerima dapat menerima {{symbol}} di {{network}}. Transfer tidak dapat dibatalkan.",
     RECOVERY_NATIVE_FEE_HINT:

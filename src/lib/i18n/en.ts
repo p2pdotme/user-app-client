@@ -1792,10 +1792,10 @@ export const en = {
     RECOVERY_HASH_COPIED: "Copied",
     RECOVERY_HELP_CTA: "Recover tokens",
     RECOVERY_HELP_DESCRIPTION:
-      "If you sent USDC or other tokens to your P2P.me address on a network other than Base, you can get them back yourself.",
+      "If you sent USDC or other tokens to your P2P.me address on a network other than Base, or USDT on Base, you can get them back yourself.",
     RECOVERY_HELP_TITLE: "Sent funds on the wrong network?",
     RECOVERY_INTRO:
-      "Sent tokens to your P2P.me address on a network other than Base? Your address is the same on every EVM network, so the funds are still yours. Pick the network and send them out from here.",
+      "Sent tokens to your P2P.me address on a network other than Base, or USDT on Base? Your address is the same on every EVM network, so the funds are still yours. Pick the network and send them out from here.",
     RECOVERY_IRREVERSIBLE_NOTE:
       "Make sure the recipient can receive {{symbol}} on {{network}}. Transfers can't be reversed.",
     RECOVERY_NATIVE_FEE_HINT:

@@ -1858,10 +1858,10 @@ export const es = {
     RECOVERY_HASH_COPIED: "Copiado",
     RECOVERY_HELP_CTA: "Recuperar tokens",
     RECOVERY_HELP_DESCRIPTION:
-      "Si enviaste USDC u otros tokens a tu dirección de P2P.me en una red que no es Base, puedes recuperarlos tú mismo.",
+      "Si enviaste USDC u otros tokens a tu dirección de P2P.me en una red que no es Base, o USDT en Base, puedes recuperarlos tú mismo.",
     RECOVERY_HELP_TITLE: "¿Enviaste fondos por la red equivocada?",
     RECOVERY_INTRO:
-      "¿Enviaste tokens a tu dirección de P2P.me en una red que no es Base? Tu dirección es la misma en todas las redes EVM, así que los fondos siguen siendo tuyos. Elige la red y envíalos desde aquí.",
+      "¿Enviaste tokens a tu dirección de P2P.me en una red que no es Base, o USDT en Base? Tu dirección es la misma en todas las redes EVM, así que los fondos siguen siendo tuyos. Elige la red y envíalos desde aquí.",
     RECOVERY_IRREVERSIBLE_NOTE:
       "Asegúrate de que el destinatario pueda recibir {{symbol}} en {{network}}. Las transferencias no se pueden revertir.",
     RECOVERY_NATIVE_FEE_HINT:

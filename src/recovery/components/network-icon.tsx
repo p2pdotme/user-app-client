@@ -9,6 +9,7 @@ import { RECOVERY_NETWORKS, type RecoveryNetworkKey } from "@/recovery/core";
 const CHAIN_ICON_SLUGS: Partial<Record<RecoveryNetworkKey, string>> = {
   arbitrum: "arb",
   avax: "avax",
+  base: "base",
   bnb: "bsc",
   opbnb: "bsc",
   ethereum: "eth",

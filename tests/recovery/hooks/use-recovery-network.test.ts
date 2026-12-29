@@ -23,7 +23,7 @@ describe("useRecoveryNetwork", () => {
     expect(result.current.network).toBe("celo");
   });
 
-  it.each([[""], ["base"], ["MONAD"], ["{}"], ["null"]])(
+  it.each([[""], ["sepolia"], ["MONAD"], ["{}"], ["null"]])(
     "ignores an unknown stored value %j",
     (stored) => {
       localStorage.setItem(KEY, stored);
