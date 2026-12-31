@@ -290,7 +290,7 @@ export const en = {
     COINSME_INVEST_BANNER_CTA: "Start investing",
     COINSME_INVEST_BANNER_DESCRIPTION:
       "Nvidia, Apple, Tesla and PAXG gold. Pay with USDC.",
-    COINSME_INVEST_BANNER_TITLE: "Buy tokenised stocks and gold",
+    COINSME_INVEST_BANNER_TITLE: "Buy US stocks and Gold",
     COMPLETED: "Completed",
     COMPLETED_AT: "Completed at",
     COMPLETED_IN: "Completed in",

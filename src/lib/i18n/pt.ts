@@ -299,7 +299,7 @@ export const pt = {
     COINSME_INVEST_BANNER_CTA: "Investir agora",
     COINSME_INVEST_BANNER_DESCRIPTION:
       "Nvidia, Apple, Tesla e ouro PAXG. Pague com USDC.",
-    COINSME_INVEST_BANNER_TITLE: "Compre ações tokenizadas e ouro",
+    COINSME_INVEST_BANNER_TITLE: "Compre ações dos EUA e ouro",
     COMPLETED: "Concluídas",
     COMPLETED_AT: "Concluído em",
     COMPLETED_IN: "Concluído em",
