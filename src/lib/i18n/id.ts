@@ -293,7 +293,7 @@ export const id = {
     COINSME_INVEST_BANNER_CTA: "Mulai investasi",
     COINSME_INVEST_BANNER_DESCRIPTION:
       "Nvidia, Apple, Tesla & emas PAXG. Pakai USDC.",
-    COINSME_INVEST_BANNER_TITLE: "Beli saham tokenisasi dan emas",
+    COINSME_INVEST_BANNER_TITLE: "Beli saham AS dan emas",
     COMPLETED: "Selesai",
     COMPLETED_AT: "Selesai pada",
     COMPLETED_IN: "Selesai dalam",

@@ -54,7 +54,7 @@ describe("home banner carousel", () => {
       settingsState.currency = { currency: code };
       renderWithProviders(<Banner />);
       expect(screen.getAllByRole("button")[0]).toHaveAccessibleName(
-        /^Buy tokenised stocks and gold/,
+        /^Buy US stocks and Gold/,
       );
     },
   );

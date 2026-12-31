@@ -18,10 +18,10 @@ afterEach(() => {
 });
 
 describe("CoinsMeInvestBanner", () => {
-  it("offers tokenised stocks and gold, reading out only the words", () => {
+  it("offers US stocks and gold, reading out only the words", () => {
     render(<CoinsMeInvestBanner />);
     expect(screen.getByRole("button")).toHaveAccessibleName(
-      /^Buy tokenised stocks and gold Nvidia, Apple, Tesla and PAXG gold\. Pay with USDC\. Start investing ?coins\.me$/,
+      /^Buy US stocks and Gold Nvidia, Apple, Tesla and PAXG gold\. Pay with USDC\. Start investing ?coins\.me$/,
     );
   });
 

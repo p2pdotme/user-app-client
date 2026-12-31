@@ -106,8 +106,9 @@ export function CoinsMeInvestBanner() {
         <MarketArt />
 
         <div className="relative w-[58%]">
+          {/* Narrower than the text below, to stay clear of the stock symbols */}
           <h3
-            className={`text-balance font-extrabold text-[clamp(14px,4.2vw,17px)] text-white leading-[1.12] ${tracking}`}>
+            className={`max-w-[93%] text-balance font-extrabold text-[clamp(14px,4.2vw,17px)] text-white leading-[1.12] ${tracking}`}>
             {t("COINSME_INVEST_BANNER_TITLE")}
           </h3>
           <p className="mt-0.5 text-balance font-medium text-[11px] text-white/85 leading-tight">
@@ -125,7 +126,7 @@ export function CoinsMeInvestBanner() {
           <img
             src={coinsMeLogo}
             alt={t("COINSME_BANNER_ALT")}
-            className="h-2.5 object-contain"
+            className="h-3 object-contain min-[360px]:h-4 min-[375px]:h-[18px]"
           />
         </div>
       </button>
