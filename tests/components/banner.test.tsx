@@ -47,4 +47,15 @@ describe("home banner carousel", () => {
     renderWithProviders(<Banner />);
     expect(screen.getByAltText("Panda.fun")).toBeInTheDocument();
   });
+
+  it.each(["INR", "NGN", "BRL", "ARS"])(
+    "shows coins.me stocks and gold first in %s",
+    (code) => {
+      settingsState.currency = { currency: code };
+      renderWithProviders(<Banner />);
+      expect(screen.getAllByRole("button")[0]).toHaveAccessibleName(
+        /^Buy tokenised stocks and gold/,
+      );
+    },
+  );
 });

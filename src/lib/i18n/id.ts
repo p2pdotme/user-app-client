@@ -290,6 +290,10 @@ export const id = {
     COINSME_BANNER_DESCRIPTION: "Empat minggu. Empat bintang. Jadi Kapten!",
     COINSME_BANNER_TITLE: "Mulai menabung di Tahun Baru ini",
     COINSME_DRAWER_TITLE: "Lebih banyak fitur di coins.me",
+    COINSME_INVEST_BANNER_CTA: "Mulai investasi",
+    COINSME_INVEST_BANNER_DESCRIPTION:
+      "Nvidia, Apple, Tesla & emas PAXG. Pakai USDC.",
+    COINSME_INVEST_BANNER_TITLE: "Beli saham tokenisasi dan emas",
     COMPLETED: "Selesai",
     COMPLETED_AT: "Selesai pada",
     COMPLETED_IN: "Selesai dalam",
