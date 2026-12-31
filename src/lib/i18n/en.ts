@@ -287,6 +287,10 @@ export const en = {
     COINSME_BANNER_DESCRIPTION: "Four weeks. Four stars. Become a Captain.",
     COINSME_BANNER_TITLE: "Start saving this New Year",
     COINSME_DRAWER_TITLE: "Do more with coins.me",
+    COINSME_INVEST_BANNER_CTA: "Start investing",
+    COINSME_INVEST_BANNER_DESCRIPTION:
+      "Nvidia, Apple, Tesla and PAXG gold. Pay with USDC.",
+    COINSME_INVEST_BANNER_TITLE: "Buy tokenised stocks and gold",
     COMPLETED: "Completed",
     COMPLETED_AT: "Completed at",
     COMPLETED_IN: "Completed in",

@@ -16,6 +16,7 @@ import { cn, isIOS } from "@/lib/utils";
 import { BenefitsBanner } from "@/pages/help/components/benefits-banner";
 import { BuddyClubBanner } from "@/pages/help/components/buddy-club-banner";
 import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
+import { CoinsMeInvestBanner } from "@/pages/help/components/coinsme-invest-banner";
 import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
 import { HimoraBanner } from "@/pages/help/components/himora-banner";
 import { JoinMerchantBanner } from "@/pages/help/components/join-merchant";
@@ -115,27 +116,32 @@ export function Banner() {
         className="w-full"
         opts={{ loop: true }}>
         <CarouselContent>
-          {/* Buddy Club Banner — first slide for everyone */}
+          {/* coins.me stocks and gold Banner — first slide for everyone */}
+          <CarouselItem>
+            <CoinsMeInvestBanner />
+          </CarouselItem>
+
+          {/* Buddy Club Banner — second slide for everyone */}
           <CarouselItem>
             <BuddyClubBanner />
           </CarouselItem>
 
-          {/* Panda.fun Banner — second slide for everyone */}
+          {/* Panda.fun Banner — third slide for everyone */}
           <CarouselItem>
             <PandaBanner />
           </CarouselItem>
 
-          {/* Himora Banner — third slide for everyone */}
+          {/* Himora Banner — fourth slide for everyone */}
           <CarouselItem>
             <HimoraBanner />
           </CarouselItem>
 
-          {/* Leaked.news Banner — fourth slide for everyone */}
+          {/* Leaked.news Banner — fifth slide for everyone */}
           <CarouselItem>
             <LeakedNewsBanner />
           </CarouselItem>
 
-          {/* Proxyist Banner — fifth slide for everyone */}
+          {/* Proxyist Banner — sixth slide for everyone */}
           <CarouselItem>
             <ProxyistBanner />
           </CarouselItem>
