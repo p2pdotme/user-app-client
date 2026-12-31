@@ -282,6 +282,10 @@ export const hi = {
     COINSME_BANNER_DESCRIPTION: "चार हफ़्ते। चार सितारे। कैप्टन बनें।",
     COINSME_BANNER_TITLE: "इस नए साल से बचत शुरू करें",
     COINSME_DRAWER_TITLE: "coins.me के साथ करें और भी बहुत कुछ",
+    COINSME_INVEST_BANNER_CTA: "निवेश शुरू करें",
+    COINSME_INVEST_BANNER_DESCRIPTION:
+      "Nvidia, Apple, Tesla और PAXG गोल्ड। USDC से खरीदें।",
+    COINSME_INVEST_BANNER_TITLE: "टोकनाइज़्ड स्टॉक्स और गोल्ड खरीदें",
     COMPLETED: "पूरा हुआ",
     COMPLETED_AT: "पूरा होने का समय",
     COMPLETED_IN: "पूरा होने में लगा समय",
