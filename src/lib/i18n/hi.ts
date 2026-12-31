@@ -285,7 +285,7 @@ export const hi = {
     COINSME_INVEST_BANNER_CTA: "निवेश शुरू करें",
     COINSME_INVEST_BANNER_DESCRIPTION:
       "Nvidia, Apple, Tesla और PAXG गोल्ड। USDC से खरीदें।",
-    COINSME_INVEST_BANNER_TITLE: "टोकनाइज़्ड स्टॉक्स और गोल्ड खरीदें",
+    COINSME_INVEST_BANNER_TITLE: "US स्टॉक्स और गोल्ड खरीदें",
     COMPLETED: "पूरा हुआ",
     COMPLETED_AT: "पूरा होने का समय",
     COMPLETED_IN: "पूरा होने में लगा समय",
