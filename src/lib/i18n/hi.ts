@@ -1305,6 +1305,8 @@ export const hi = {
     P2P_SWAP_ERROR_BRIDGE_NO_OUTPUT_AMOUNT: "ब्रिज से आउटपुट राशि नहीं मिली",
     P2P_SWAP_ERROR_COMPANY_WALLET_DEPOSIT_NOT_ALLOWED:
       "कंपनी वॉलेट से जमा की अनुमति नहीं है",
+    P2P_SWAP_ERROR_DEPOSIT_MATCHES_PENDING_REFILL:
+      'आपका जमा पहुँच गया है, लेकिन पुष्टि में थोड़ा और समय लगेगा। इसे दोबारा न भेजें। लगभग 30 मिनट बाद विफल स्वैप में "फिर से कोशिश करें" पर टैप करें।',
     P2P_SWAP_ERROR_DEPOSIT_TX_NOT_CONFIRMED:
       "ट्रांजैक्शन कन्फ़र्म नहीं हुआ। हो सकता है यह अभी पेंडिंग हो या ऑन-चेन न पहुँचा हो",
     P2P_SWAP_ERROR_DEPOSIT_TX_REVERTED:
@@ -1316,6 +1318,8 @@ export const hi = {
     P2P_SWAP_ERROR_INTERNAL_SERVER_ERROR: "आंतरिक सर्वर त्रुटि",
     P2P_SWAP_ERROR_INVALID_CLAIM_ID: "अमान्य claim ID",
     P2P_SWAP_ERROR_INVALID_EVM_ADDRESS: "अमान्य EVM पता",
+    P2P_SWAP_ERROR_INVALID_SIGNATURE:
+      'आपका जमा पहुँच गया है, लेकिन हम आपके वॉलेट के हस्ताक्षर की जाँच नहीं कर सके। इसे दोबारा न भेजें। विफल स्वैप में "फिर से कोशिश करें" पर टैप करें।',
     P2P_SWAP_ERROR_INVALID_USDC_AMOUNT:
       "अमान्य USDC राशि। राशि base units में होनी चाहिए (जैसे 1 USDC के लिए 1000000)",
     P2P_SWAP_ERROR_JUP_EXECUTE_FAILED: "DEX स्वैप पूरा नहीं हो सका",
@@ -1350,6 +1354,8 @@ export const hi = {
       "रिफंड ट्रांजैक्शन ऑन-चेन रिवर्ट हो गया; दोबारा कोशिश करने पर फिर से भेजा जाएगा",
     P2P_SWAP_ERROR_RETRY_ATTEMPTS_NOT_EXHAUSTED:
       "रिफंड से पहले सभी दोबारा कोशिशें पूरी होनी चाहिए। कृपया थोड़ा इंतज़ार करके फिर से कोशिश करें।",
+    P2P_SWAP_ERROR_SIGNATURE_REQUIRED:
+      'आपका जमा पहुँच गया है, लेकिन हम पुष्टि नहीं कर सके कि यह आपका है। इसे दोबारा न भेजें। ऐप को अपडेट या रीलोड करें, फिर विफल स्वैप में "फिर से कोशिश करें" पर टैप करें।',
     P2P_SWAP_ERROR_SWAP_ALREADY_REFUNDED: "स्वैप पहले ही रिफंड हो चुका है",
     P2P_SWAP_ERROR_SWAP_NOT_FOUND: "स्वैप नहीं मिला",
     P2P_SWAP_ERROR_SWAP_NOT_IN_FAILED_STATE: "स्वैप विफल स्थिति में नहीं है",
