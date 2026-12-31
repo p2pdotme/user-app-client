@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import ASSETS from "@/assets";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { UnrecordedTransfer } from "@/core/p2p-swap";
+import type { DepositSigner, UnrecordedTransfer } from "@/core/p2p-swap";
 import {
   fetchUnrecordedDeposits,
   getBackendErrorKey,
@@ -85,11 +85,11 @@ function UnrecordedDepositSkeleton() {
 
 function UnrecordedDepositCard({
   transfer,
-  userAddress,
+  account,
   onSuccess,
 }: {
   transfer: UnrecordedTransfer;
-  userAddress: string;
+  account: DepositSigner;
   onSuccess: () => void;
 }) {
   const { t } = useTranslation();
@@ -102,9 +102,9 @@ function UnrecordedDepositCard({
     setIsRetrying(true);
     try {
       if (transfer.token === "USDC") {
-        await initiateUsdcToP2PSwap(transfer.txHash, userAddress);
+        await initiateUsdcToP2PSwap(transfer.txHash, account);
       } else if (transfer.token === "P2P") {
-        await initiateP2PToUsdcSwap(transfer.txHash, userAddress);
+        await initiateP2PToUsdcSwap(transfer.txHash, account);
       } else {
         toast.error(t("SOMETHING_WENT_WRONG"));
         return;
@@ -196,7 +196,7 @@ export function UnrecordedDeposits() {
     queryFn: () => fetchUnrecordedDeposits(userAddress!),
   });
 
-  if (!userAddress) return null;
+  if (!account || !userAddress) return null;
   if (!isLoading && (!transfers || transfers.length === 0)) return null;
 
   const handleSuccess = () => {
@@ -220,7 +220,7 @@ export function UnrecordedDeposits() {
           <UnrecordedDepositCard
             key={transfer.txHash}
             transfer={transfer}
-            userAddress={userAddress}
+            account={account}
             onSuccess={handleSuccess}
           />
         ))

@@ -1367,6 +1367,8 @@ export const id = {
       "Bridge tidak mengembalikan jumlah output",
     P2P_SWAP_ERROR_COMPANY_WALLET_DEPOSIT_NOT_ALLOWED:
       "Deposit dari dompet perusahaan tidak diizinkan",
+    P2P_SWAP_ERROR_DEPOSIT_MATCHES_PENDING_REFILL:
+      "Deposit Anda sudah masuk, tetapi perlu waktu sedikit lagi untuk dikonfirmasi. Jangan kirim lagi. Ketuk Coba Lagi di Swap Gagal sekitar 30 menit lagi.",
     P2P_SWAP_ERROR_DEPOSIT_TX_NOT_CONFIRMED:
       "Transaksi belum terkonfirmasi. Mungkin masih pending atau belum tercatat on-chain.",
     P2P_SWAP_ERROR_DEPOSIT_TX_REVERTED:
@@ -1379,6 +1381,8 @@ export const id = {
     P2P_SWAP_ERROR_INTERNAL_SERVER_ERROR: "Kesalahan server internal",
     P2P_SWAP_ERROR_INVALID_CLAIM_ID: "ID klaim tidak valid",
     P2P_SWAP_ERROR_INVALID_EVM_ADDRESS: "Alamat EVM tidak valid",
+    P2P_SWAP_ERROR_INVALID_SIGNATURE:
+      "Deposit Anda sudah masuk, tetapi kami tidak dapat memeriksa tanda tangan dompet Anda. Jangan kirim lagi. Ketuk Coba Lagi di Swap Gagal.",
     P2P_SWAP_ERROR_INVALID_USDC_AMOUNT:
       "Jumlah USDC tidak valid. Harus dalam unit dasar (misalnya 1000000 untuk 1 USDC)",
     P2P_SWAP_ERROR_JUP_EXECUTE_FAILED: "Gagal mengeksekusi swap DEX",
@@ -1416,6 +1420,8 @@ export const id = {
       "Transaksi refund gagal (reverted) on-chain; akan dikirim ulang pada percobaan berikutnya",
     P2P_SWAP_ERROR_RETRY_ATTEMPTS_NOT_EXHAUSTED:
       "Refund baru bisa diproses setelah semua percobaan ulang habis. Harap tunggu dan coba lagi.",
+    P2P_SWAP_ERROR_SIGNATURE_REQUIRED:
+      "Deposit Anda sudah masuk, tetapi kami tidak dapat memastikan itu milik Anda. Jangan kirim lagi. Perbarui atau muat ulang aplikasi, lalu ketuk Coba Lagi di Swap Gagal.",
     P2P_SWAP_ERROR_SWAP_ALREADY_REFUNDED: "Swap sudah di-refund",
     P2P_SWAP_ERROR_SWAP_NOT_FOUND: "Swap tidak ditemukan",
     P2P_SWAP_ERROR_SWAP_NOT_IN_FAILED_STATE: "Swap tidak dalam status gagal",

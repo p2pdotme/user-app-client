@@ -195,7 +195,7 @@ export function useP2PSwap(direction: SwapDirection, amount: string) {
         if (result.isErr()) throw result.error;
         txnHash = result.value.transactionHash;
         setSwapStep("initiating");
-        return initiateUsdcToP2PSwap(txnHash, account.address);
+        return initiateUsdcToP2PSwap(txnHash, account);
       } else {
         const result = await transferP2PToken(
           {
@@ -207,7 +207,7 @@ export function useP2PSwap(direction: SwapDirection, amount: string) {
         if (result.isErr()) throw result.error;
         txnHash = result.value.transactionHash;
         setSwapStep("initiating");
-        return initiateP2PToUsdcSwap(txnHash, account.address);
+        return initiateP2PToUsdcSwap(txnHash, account);
       }
     },
     onSettled: () => setSwapStep("idle"),
