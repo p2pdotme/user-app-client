@@ -1,9 +1,15 @@
 import { toast } from "sonner";
 import { z } from "zod";
 import { i18n } from "@/lib/i18n";
+import { type DepositSigner, signDeposit } from "./deposit-signature";
 import { isTimeoutError } from "./errors";
 
 export type SwapDirection = "USDC_TO_P2P" | "P2P_TO_USDC";
+
+const SWAP_PATH: Record<SwapDirection, string> = {
+  USDC_TO_P2P: "usdc-to-p2p",
+  P2P_TO_USDC: "p2p-to-usdc",
+};
 
 const BASE_URL = import.meta.env.VITE_P2P_SWAP_URL as string | undefined;
 
@@ -152,15 +158,18 @@ export async function fetchInfo(): Promise<Info> {
   return InfoSchema.parse(json);
 }
 
-export async function initiateUsdcToP2PSwap(
+/** Tells the backend about a deposit the customer has already sent. */
+async function initiateSwap(
+  direction: SwapDirection,
   txnHash: string,
-  userAddress: string,
+  account: DepositSigner,
 ): Promise<InitiateSwapResponse> {
   if (!BASE_URL) throw new Error("VITE_P2P_SWAP_URL is not configured");
-  const res = await fetch(`${BASE_URL}/api/swap/usdc-to-p2p/v2`, {
+  const signature = await signDeposit(account, direction, txnHash);
+  const res = await fetch(`${BASE_URL}/api/swap/${SWAP_PATH[direction]}/v2`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ txnHash, userAddress }),
+    body: JSON.stringify({ txnHash, userAddress: account.address, signature }),
   });
   const json = await res.json();
   if (!res.ok)
@@ -168,20 +177,18 @@ export async function initiateUsdcToP2PSwap(
   return InitiateSwapResponseSchema.parse(json);
 }
 
-export async function initiateP2PToUsdcSwap(
+export function initiateUsdcToP2PSwap(
   txnHash: string,
-  userAddress: string,
+  account: DepositSigner,
 ): Promise<InitiateSwapResponse> {
-  if (!BASE_URL) throw new Error("VITE_P2P_SWAP_URL is not configured");
-  const res = await fetch(`${BASE_URL}/api/swap/p2p-to-usdc/v2`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ txnHash, userAddress }),
-  });
-  const json = await res.json();
-  if (!res.ok)
-    throw new Error(json?.message ?? `Swap initiation failed: ${res.status}`);
-  return InitiateSwapResponseSchema.parse(json);
+  return initiateSwap("USDC_TO_P2P", txnHash, account);
+}
+
+export function initiateP2PToUsdcSwap(
+  txnHash: string,
+  account: DepositSigner,
+): Promise<InitiateSwapResponse> {
+  return initiateSwap("P2P_TO_USDC", txnHash, account);
 }
 
 export async function fetchUserSwaps(userId: string): Promise<SwapRecord[]> {

@@ -1370,6 +1370,8 @@ export const pt = {
     P2P_SWAP_ERROR_BRIDGE_NO_OUTPUT_AMOUNT: "Ponte não retornou valor de saída",
     P2P_SWAP_ERROR_COMPANY_WALLET_DEPOSIT_NOT_ALLOWED:
       "Depósito da carteira da empresa não é permitido",
+    P2P_SWAP_ERROR_DEPOSIT_MATCHES_PENDING_REFILL:
+      "Seu depósito chegou, mas precisa de um pouco mais de tempo para ser confirmado. Não envie de novo. Toque em Tentar de novo em Swaps com falha daqui a cerca de 30 minutos.",
     P2P_SWAP_ERROR_DEPOSIT_TX_NOT_CONFIRMED:
       "Transação não confirmada. Ela pode estar pendente ou ainda não estar on-chain",
     P2P_SWAP_ERROR_DEPOSIT_TX_REVERTED:
@@ -1382,6 +1384,8 @@ export const pt = {
     P2P_SWAP_ERROR_INTERNAL_SERVER_ERROR: "Erro interno do servidor",
     P2P_SWAP_ERROR_INVALID_CLAIM_ID: "ID de resgate inválido",
     P2P_SWAP_ERROR_INVALID_EVM_ADDRESS: "Endereço EVM inválido",
+    P2P_SWAP_ERROR_INVALID_SIGNATURE:
+      "Seu depósito chegou, mas não conseguimos verificar a assinatura da sua carteira. Não envie de novo. Toque em Tentar de novo em Swaps com falha.",
     P2P_SWAP_ERROR_INVALID_USDC_AMOUNT:
       "Valor de USDC inválido. Deve estar em unidades base (ex.: 1000000 para 1 USDC)",
     P2P_SWAP_ERROR_JUP_EXECUTE_FAILED: "Falha ao executar swap DEX",
@@ -1421,6 +1425,8 @@ export const pt = {
       "Transação de reembolso revertida on-chain; será retransmitida na próxima tentativa",
     P2P_SWAP_ERROR_RETRY_ATTEMPTS_NOT_EXHAUSTED:
       "O reembolso só pode ser emitido depois que todas as tentativas forem esgotadas. Aguarde e tente novamente.",
+    P2P_SWAP_ERROR_SIGNATURE_REQUIRED:
+      "Seu depósito chegou, mas não conseguimos confirmar que é seu. Não envie de novo. Atualize ou recarregue o app e depois toque em Tentar de novo em Swaps com falha.",
     P2P_SWAP_ERROR_SWAP_ALREADY_REFUNDED: "O swap já foi reembolsado",
     P2P_SWAP_ERROR_SWAP_NOT_FOUND: "Swap não encontrado",
     P2P_SWAP_ERROR_SWAP_NOT_IN_FAILED_STATE:

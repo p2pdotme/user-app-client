@@ -1379,6 +1379,8 @@ export const es = {
       "El puente no devolvió una cantidad de salida",
     P2P_SWAP_ERROR_COMPANY_WALLET_DEPOSIT_NOT_ALLOWED:
       "No se permite depositar desde la wallet de la empresa",
+    P2P_SWAP_ERROR_DEPOSIT_MATCHES_PENDING_REFILL:
+      "Tu depósito llegó, pero necesita un poco más de tiempo para confirmarse. No lo envíes de nuevo. Toca Reintentar en Intercambios fallidos en unos 30 minutos.",
     P2P_SWAP_ERROR_DEPOSIT_TX_NOT_CONFIRMED:
       "Transacción no confirmada: puede estar pendiente o aún no estar en la blockchain",
     P2P_SWAP_ERROR_DEPOSIT_TX_REVERTED:
@@ -1392,6 +1394,8 @@ export const es = {
     P2P_SWAP_ERROR_INTERNAL_SERVER_ERROR: "Error interno del servidor",
     P2P_SWAP_ERROR_INVALID_CLAIM_ID: "ID de reclamo no válido",
     P2P_SWAP_ERROR_INVALID_EVM_ADDRESS: "Dirección EVM no válida",
+    P2P_SWAP_ERROR_INVALID_SIGNATURE:
+      "Tu depósito llegó, pero no pudimos verificar la firma de tu billetera. No lo envíes de nuevo. Toca Reintentar en Intercambios fallidos.",
     P2P_SWAP_ERROR_INVALID_USDC_AMOUNT:
       "Monto de USDC no válido: debe estar en unidades base (p. ej., 1000000 para 1 USDC)",
     P2P_SWAP_ERROR_JUP_EXECUTE_FAILED: "Error al ejecutar el intercambio DEX",
@@ -1434,6 +1438,8 @@ export const es = {
       "La transacción de reembolso se revirtió en la blockchain; se volverá a enviar en el reintento",
     P2P_SWAP_ERROR_RETRY_ATTEMPTS_NOT_EXHAUSTED:
       "Se deben agotar todos los reintentos antes de emitir un reembolso. Espera e intenta de nuevo.",
+    P2P_SWAP_ERROR_SIGNATURE_REQUIRED:
+      "Tu depósito llegó, pero no pudimos confirmar que es tuyo. No lo envíes de nuevo. Actualiza o recarga la app y luego toca Reintentar en Intercambios fallidos.",
     P2P_SWAP_ERROR_SWAP_ALREADY_REFUNDED: "El intercambio ya fue reembolsado",
     P2P_SWAP_ERROR_SWAP_NOT_FOUND: "Intercambio no encontrado",
     P2P_SWAP_ERROR_SWAP_NOT_IN_FAILED_STATE:

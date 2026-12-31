@@ -1335,6 +1335,8 @@ export const en = {
       "Bridge did not return an output amount",
     P2P_SWAP_ERROR_COMPANY_WALLET_DEPOSIT_NOT_ALLOWED:
       "Deposit from company wallet is not permitted",
+    P2P_SWAP_ERROR_DEPOSIT_MATCHES_PENDING_REFILL:
+      "Your deposit arrived but needs a little longer to confirm. Don't send it again. Tap Retry under Failed Swaps in about 30 minutes.",
     P2P_SWAP_ERROR_DEPOSIT_TX_NOT_CONFIRMED:
       "Transaction not confirmed. It may be pending or not yet on-chain",
     P2P_SWAP_ERROR_DEPOSIT_TX_REVERTED:
@@ -1348,6 +1350,8 @@ export const en = {
     P2P_SWAP_ERROR_INTERNAL_SERVER_ERROR: "Internal server error",
     P2P_SWAP_ERROR_INVALID_CLAIM_ID: "Invalid claim ID",
     P2P_SWAP_ERROR_INVALID_EVM_ADDRESS: "Invalid EVM address",
+    P2P_SWAP_ERROR_INVALID_SIGNATURE:
+      "Your deposit arrived, but we couldn't check your wallet signature. Don't send it again. Tap Retry under Failed Swaps.",
     P2P_SWAP_ERROR_INVALID_USDC_AMOUNT:
       "Invalid USDC amount: must be in base units (e.g. 1000000 for 1 USDC)",
     P2P_SWAP_ERROR_JUP_EXECUTE_FAILED: "Failed to execute DEX swap",
@@ -1383,6 +1387,8 @@ export const en = {
       "Refund transaction reverted on-chain; will re-broadcast on retry",
     P2P_SWAP_ERROR_RETRY_ATTEMPTS_NOT_EXHAUSTED:
       "All retry attempts must be exhausted before a refund can be issued. Please wait and try again.",
+    P2P_SWAP_ERROR_SIGNATURE_REQUIRED:
+      "Your deposit arrived, but we couldn't confirm it's yours. Don't send it again. Update or reload the app, then tap Retry under Failed Swaps.",
     P2P_SWAP_ERROR_SWAP_ALREADY_REFUNDED: "Swap has already been refunded",
     P2P_SWAP_ERROR_SWAP_NOT_FOUND: "Swap not found",
     P2P_SWAP_ERROR_SWAP_NOT_IN_FAILED_STATE: "Swap is not in a failed state",
