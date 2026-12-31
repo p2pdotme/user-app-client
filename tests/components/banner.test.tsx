@@ -58,4 +58,15 @@ describe("home banner carousel", () => {
       );
     },
   );
+
+  it.each(["INR", "NGN", "BRL", "ARS"])(
+    "does not show the coins.me New Year challenge in %s",
+    (code) => {
+      settingsState.currency = { currency: code };
+      renderWithProviders(<Banner />);
+      expect(
+        screen.queryByText("Start saving this New Year"),
+      ).not.toBeInTheDocument();
+    },
+  );
 });

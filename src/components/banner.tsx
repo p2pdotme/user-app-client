@@ -15,7 +15,6 @@ import { CURRENCY } from "@/lib/constants";
 import { cn, isIOS } from "@/lib/utils";
 import { BenefitsBanner } from "@/pages/help/components/benefits-banner";
 import { BuddyClubBanner } from "@/pages/help/components/buddy-club-banner";
-import { CoinsMeBanner } from "@/pages/help/components/coinsme-banner";
 import { CoinsMeInvestBanner } from "@/pages/help/components/coinsme-invest-banner";
 import { GoatCashBanner } from "@/pages/help/components/goat-cash-banner";
 import { HimoraBanner } from "@/pages/help/components/himora-banner";
@@ -170,11 +169,6 @@ export function Banner() {
           {/* GOAT.CASH Banner */}
           <CarouselItem>
             <GoatCashBanner />
-          </CarouselItem>
-
-          {/* CoinsMe Banner */}
-          <CarouselItem>
-            <CoinsMeBanner />
           </CarouselItem>
 
           {/* Perps Cashback Banner */}
